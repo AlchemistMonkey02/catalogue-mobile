@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Catalogue Builder",
+    "slug": "catalogue-builder-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#1e3a2f",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cataloguebuilder.app"
+    },
+    "android": {
+      "package": "com.cataloguebuilder.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1e3a2f"
+      }
+    }
+  }
+}

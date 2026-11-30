@@ -17,8 +17,10 @@ import { WebView } from "react-native-webview";
 // Keep native splash screen visible briefly while app mounts
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-// Update this URL to your deployed web portal URL (or local LAN IP for testing on a physical device)
-const PORTAL_URL = "http://192.168.8.196:5173";
+// Live website URL is configured in app.json -> expo.extra.portalUrl
+const appConfig = require("./app.json");
+const PORTAL_URL =
+  appConfig?.expo?.extra?.portalUrl || "http://192.168.8.196:5173";
 
 export default function App() {
   const webViewRef = useRef(null);

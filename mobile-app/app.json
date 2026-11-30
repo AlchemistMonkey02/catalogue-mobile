@@ -18,6 +18,9 @@
       "adaptiveIcon": {
         "backgroundColor": "#1e3a2f"
       }
+    },
+    "extra": {
+      "portalUrl": "https://catlouge.geoplanetsolution.com/"
     }
   }
 }

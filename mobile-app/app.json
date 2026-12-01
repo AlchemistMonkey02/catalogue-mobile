@@ -21,7 +21,10 @@
     },
     "android": {
       "package": "com.cataloguebuilder.app",
-      "versionCode": 2,
+      "versionCode": 3,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#1e3a2f"
       }

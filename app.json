@@ -1,0 +1,47 @@
+
+{
+  "expo": {
+    "name": "Catalogue Builder",
+    "slug": "catalogue-builder-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1e3a2f",
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cataloguebuilder.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Catalogue Builder to use your camera to capture product and company logo photos.",
+        "NSPhotoLibraryUsageDescription": "Allow Catalogue Builder to access your photos to upload product images and company logos."
+      }
+    },
+    "android": {
+      "package": "com.cataloguebuilder.app",
+      "versionCode": 3,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#1e3a2f"
+      }
+    },
+    "extra": {
+      "portalUrl": "https://catlouge.geoplanetsolution.com/",
+      "eas": {
+        "projectId": "ec18b436-7ae5-4ec3-af24-bccbf80a60d8"
+      }
+    },
+    "owner": "vinvinod"
+  }
+}

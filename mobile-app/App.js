@@ -116,7 +116,9 @@ export default function App() {
               if (!url) return false;
               if (
                 url.startsWith("https://catlouge.geoplanetsolution.com") ||
-                url.startsWith("about:blank")
+                url.startsWith("about:blank") ||
+                url.startsWith("blob:") ||
+                url.startsWith("data:")
               ) {
                 return true;
               }

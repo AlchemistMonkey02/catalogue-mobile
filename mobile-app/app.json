@@ -1,14 +1,19 @@
+
 {
   "expo": {
     "name": "Catalogue Builder",
     "slug": "catalogue-builder-mobile",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "jsEngine": "hermes",
+    "icon": "./assets/icon.png",
     "plugins": [
       [
         "expo-splash-screen",
         {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
           "backgroundColor": "#1e3a2f",
           "resizeMode": "contain"
         }
@@ -21,12 +26,14 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Allow Catalogue Builder to use your camera to capture product and company logo photos.",
         "NSPhotoLibraryUsageDescription": "Allow Catalogue Builder to access your photos to upload product images and company logos.",
-        "NSPhotoLibraryAddUsageDescription": "Allow Catalogue Builder to save generated PDF catalogues and product PNG images to your device."
+        "NSPhotoLibraryAddUsageDescription": "Allow Catalogue Builder to save generated PDF catalogues and product PNG images to your device.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.cataloguebuilder.app",
-      "versionCode": 4,
+      "versionCode": 5,
+      "allowBackup": false,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE",
@@ -37,6 +44,7 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1e3a2f"
       }
     },

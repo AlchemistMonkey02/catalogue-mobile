@@ -122,7 +122,7 @@ export default function App() {
       }),
       Animated.timing(progressAnim, {
         toValue: 1,
-        duration: 1900,
+        duration: 1050,
         useNativeDriver: false,
       }),
     ]).start();
@@ -145,10 +145,10 @@ export default function App() {
     const timer = setTimeout(() => {
       Animated.timing(fadeAnim, {
         toValue: 0,
-        duration: 450,
+        duration: 350,
         useNativeDriver: true,
       }).start(() => setShowSplash(false));
-    }, 2100);
+    }, 1200);
 
     return () => clearTimeout(timer);
   }, [fadeAnim, scaleAnim, textSlideAnim, textOpacityAnim, pulseAnim, progressAnim]);
@@ -195,6 +195,8 @@ export default function App() {
             style={styles.webview}
             javaScriptEnabled
             domStorageEnabled
+            cacheEnabled
+            cacheMode="LOAD_DEFAULT"
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
             allowFileAccess

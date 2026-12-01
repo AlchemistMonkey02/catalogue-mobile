@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "Catalogue Builder",
@@ -5,22 +6,32 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#1e3a2f",
-      "resizeMode": "contain"
-    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1e3a2f",
+          "resizeMode": "contain"
+        }
+      ]
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cataloguebuilder.app"
     },
     "android": {
       "package": "com.cataloguebuilder.app",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#1e3a2f"
       }
     },
     "extra": {
-      "portalUrl": "https://catlouge.geoplanetsolution.com/"
-    }
+      "portalUrl": "https://catlouge.geoplanetsolution.com/",
+      "eas": {
+        "projectId": "ec18b436-7ae5-4ec3-af24-bccbf80a60d8"
+      }
+    },
+    "owner": "vinvinod"
   }
 }

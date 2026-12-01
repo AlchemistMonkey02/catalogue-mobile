@@ -4,6 +4,7 @@ import {
   Animated,
   BackHandler,
   Linking,
+  PermissionsAndroid,
   Platform,
   StyleSheet,
   Text,
@@ -29,26 +30,43 @@ const DOWNLOAD_INTERCEPT_JS = `
 (function() {
   if (window.__rnDownloadHooked) return;
   window.__rnDownloadHooked = true;
-  document.addEventListener('click', function(e) {
-    var a = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || a.href || '';
-    var isDownload = a.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
-    if (!isDownload) return;
+
+  function forwardDownload(href, filename) {
+    if (!href) return false;
     if (href.startsWith('blob:') || href.startsWith('data:')) {
-      e.preventDefault();
-      var filename = a.getAttribute('download') || (href.includes('pdf') ? 'catalogue.pdf' : 'download.png');
       fetch(href).then(function(r) { return r.blob(); }).then(function(blob) {
         var reader = new FileReader();
         reader.onloadend = function() {
           window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({
             type: 'DOWNLOAD_FILE',
-            filename: filename,
+            filename: filename || (href.includes('pdf') ? 'catalogue.pdf' : 'download.png'),
             dataUrl: reader.result
           }));
         };
         reader.readAsDataURL(blob);
       }).catch(function() {});
+      return true;
+    }
+    return false;
+  }
+
+  var origClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function() {
+    var href = this.getAttribute('href') || this.href || '';
+    var isDownload = this.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+    if (isDownload && forwardDownload(href, this.getAttribute('download'))) {
+      return;
+    }
+    return origClick.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || a.href || '';
+    var isDownload = a.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+    if (isDownload && forwardDownload(href, a.getAttribute('download'))) {
+      e.preventDefault();
     }
   }, true);
 })();
@@ -69,6 +87,19 @@ export default function App() {
 
   useEffect(() => {
     SplashScreen.hideAsync().catch(() => {});
+
+    if (Platform.OS === "android") {
+      const perms = [PermissionsAndroid.PERMISSIONS.CAMERA];
+      if (Platform.Version >= 33 && PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES) {
+        perms.push(PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES);
+      } else {
+        perms.push(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+        if (Platform.Version <= 29) {
+          perms.push(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        }
+      }
+      PermissionsAndroid.requestMultiple(perms).catch(() => {});
+    }
 
     Animated.parallel([
       Animated.spring(scaleAnim, {
@@ -168,10 +199,13 @@ export default function App() {
             thirdPartyCookiesEnabled
             allowFileAccess
             allowFileAccessFromFileURLs
+            allowUniversalAccessFromFileURLs
+            allowsInlineMediaPlayback
+            javaScriptCanOpenWindowsAutomatically
             mediaPlaybackRequiresUserAction={false}
             allowsBackForwardNavigationGestures
             setSupportMultipleWindows={false}
-            mixedContentMode="never"
+            mixedContentMode="compatibility"
             startInLoadingState
             injectedJavaScript={DOWNLOAD_INTERCEPT_JS}
             onMessage={async (event) => {
@@ -196,6 +230,7 @@ export default function App() {
               if (!url) return false;
               if (
                 url.startsWith("https://catlouge.geoplanetsolution.com") ||
+                url.startsWith("https://catlougeapi.geoplanetsolution.com") ||
                 url.startsWith("about:blank") ||
                 url.startsWith("blob:") ||
                 url.startsWith("data:")
@@ -205,9 +240,19 @@ export default function App() {
               Linking.openURL(url).catch(() => {});
               return false;
             }}
-            onFileDownload={({ nativeEvent }) => {
-              if (nativeEvent?.downloadUrl) {
-                Linking.openURL(nativeEvent.downloadUrl).catch(() => {});
+            onFileDownload={async ({ nativeEvent }) => {
+              const downloadUrl = nativeEvent?.downloadUrl;
+              if (!downloadUrl) return;
+              try {
+                const rawName = downloadUrl.split("/").pop()?.split("?")[0] || "catalogue.pdf";
+                const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, "_");
+                const fileUri = FileSystem.documentDirectory + safeName;
+                const { uri } = await FileSystem.downloadAsync(downloadUrl, fileUri);
+                if (await Sharing.isAvailableAsync()) {
+                  await Sharing.shareAsync(uri);
+                }
+              } catch (_) {
+                Linking.openURL(downloadUrl).catch(() => {});
               }
             }}
             renderLoading={() => (

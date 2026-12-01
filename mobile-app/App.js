@@ -202,6 +202,7 @@ true;
 export default function App() {
   const webViewRef = useRef(null);
   const activeDownloadKeysRef = useRef(new Set());
+  const chunkTransfersRef = useRef(new Map());
   const currentResumableRef = useRef(null);
 
   const [canGoBack, setCanGoBack] = useState(false);
@@ -474,6 +475,35 @@ export default function App() {
                 const msg = JSON.parse(event.nativeEvent.data || "{}");
                 if (msg.type === "DOWNLOAD_FILE" && msg.dataUrl) {
                   await processBase64Download(msg);
+                } else if (msg.type === "DOWNLOAD_CHUNK_START" && msg.transferId) {
+                  chunkTransfersRef.current.set(msg.transferId, {
+                    filename: msg.filename,
+                    mimeType: msg.mimeType,
+                    totalChunks: msg.totalChunks || 0,
+                    chunks: [],
+                  });
+                  setDownloadState({ filename: msg.filename || "catalogue.pdf", progress: 0.05 });
+                } else if (msg.type === "DOWNLOAD_CHUNK" && msg.transferId) {
+                  const t = chunkTransfersRef.current.get(msg.transferId);
+                  if (t) {
+                    t.chunks[msg.index] = msg.chunk || "";
+                    if (t.totalChunks > 0) {
+                      setDownloadState({
+                        filename: t.filename || "catalogue.pdf",
+                        progress: Math.min(0.9, (msg.index + 1) / t.totalChunks),
+                      });
+                    }
+                  }
+                } else if (msg.type === "DOWNLOAD_CHUNK_END" && msg.transferId) {
+                  const t = chunkTransfersRef.current.get(msg.transferId);
+                  chunkTransfersRef.current.delete(msg.transferId);
+                  if (t) {
+                    await processBase64Download({
+                      filename: t.filename,
+                      mimeType: t.mimeType,
+                      dataUrl: t.chunks.join(""),
+                    });
+                  }
                 } else if (msg.type === "DOWNLOAD_URL" && msg.url) {
                   await processUrlDownload(msg);
                 } else if (msg.type === "DOWNLOAD_ERROR" && msg.message) {

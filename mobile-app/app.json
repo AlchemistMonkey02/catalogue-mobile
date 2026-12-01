@@ -17,13 +17,20 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.cataloguebuilder.app"
+      "bundleIdentifier": "com.cataloguebuilder.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Catalogue Builder to use your camera to capture product and company logo photos.",
+        "NSPhotoLibraryUsageDescription": "Allow Catalogue Builder to access your photos to upload product images and company logos."
+      }
     },
     "android": {
       "package": "com.cataloguebuilder.app",
       "versionCode": 3,
       "permissions": [
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#1e3a2f"

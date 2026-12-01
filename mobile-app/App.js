@@ -105,6 +105,8 @@ export default function App() {
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
             allowFileAccess
+            allowFileAccessFromFileURLs
+            mediaPlaybackRequiresUserAction={false}
             allowsBackForwardNavigationGestures
             setSupportMultipleWindows={false}
             mixedContentMode="never"

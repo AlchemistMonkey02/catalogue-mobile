@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "Catalogue Builder",
@@ -13,7 +12,8 @@
           "backgroundColor": "#1e3a2f",
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "ios": {
       "supportsTablet": true,

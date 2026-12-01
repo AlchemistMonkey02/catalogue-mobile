@@ -4,6 +4,7 @@ import {
   Animated,
   BackHandler,
   Linking,
+  PermissionsAndroid,
   Platform,
   StyleSheet,
   Text,
@@ -12,6 +13,8 @@ import {
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
+import * as FileSystem from "expo-file-system";
+import * as Sharing from "expo-sharing";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
@@ -23,42 +26,132 @@ const appConfig = require("./app.json");
 const PORTAL_URL =
   appConfig?.expo?.extra?.portalUrl || "http://192.168.8.196:5173";
 
+const DOWNLOAD_INTERCEPT_JS = `
+(function() {
+  if (window.__rnDownloadHooked) return;
+  window.__rnDownloadHooked = true;
+
+  function forwardDownload(href, filename) {
+    if (!href) return false;
+    if (href.startsWith('blob:') || href.startsWith('data:')) {
+      fetch(href).then(function(r) { return r.blob(); }).then(function(blob) {
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({
+            type: 'DOWNLOAD_FILE',
+            filename: filename || (href.includes('pdf') ? 'catalogue.pdf' : 'download.png'),
+            dataUrl: reader.result
+          }));
+        };
+        reader.readAsDataURL(blob);
+      }).catch(function() {});
+      return true;
+    }
+    return false;
+  }
+
+  var origClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function() {
+    var href = this.getAttribute('href') || this.href || '';
+    var isDownload = this.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+    if (isDownload && forwardDownload(href, this.getAttribute('download'))) {
+      return;
+    }
+    return origClick.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || a.href || '';
+    var isDownload = a.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+    if (isDownload && forwardDownload(href, a.getAttribute('download'))) {
+      e.preventDefault();
+    }
+  }, true);
+})();
+true;
+`;
+
 export default function App() {
   const webViewRef = useRef(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const fadeAnim = useRef(new Animated.Value(1)).current;
-  const scaleAnim = useRef(new Animated.Value(0.82)).current;
+  const scaleAnim = useRef(new Animated.Value(0.75)).current;
+  const textSlideAnim = useRef(new Animated.Value(18)).current;
+  const textOpacityAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim = useRef(new Animated.Value(1)).current;
   const progressAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     SplashScreen.hideAsync().catch(() => {});
 
+    if (Platform.OS === "android") {
+      const perms = [PermissionsAndroid.PERMISSIONS.CAMERA];
+      if (Platform.Version >= 33 && PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES) {
+        perms.push(PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES);
+      } else {
+        perms.push(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+        if (Platform.Version <= 29) {
+          perms.push(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        }
+      }
+      PermissionsAndroid.requestMultiple(perms).catch(() => {});
+    }
+
     Animated.parallel([
       Animated.spring(scaleAnim, {
         toValue: 1,
         friction: 6,
-        tension: 60,
+        tension: 65,
+        useNativeDriver: true,
+      }),
+      Animated.timing(textSlideAnim, {
+        toValue: 0,
+        duration: 550,
+        delay: 180,
+        useNativeDriver: true,
+      }),
+      Animated.timing(textOpacityAnim, {
+        toValue: 1,
+        duration: 550,
+        delay: 180,
         useNativeDriver: true,
       }),
       Animated.timing(progressAnim, {
         toValue: 1,
-        duration: 1850,
+        duration: 1050,
         useNativeDriver: false,
       }),
     ]).start();
 
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1.06,
+          duration: 850,
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 850,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+
     const timer = setTimeout(() => {
       Animated.timing(fadeAnim, {
         toValue: 0,
-        duration: 450,
+        duration: 350,
         useNativeDriver: true,
       }).start(() => setShowSplash(false));
-    }, 2000);
+    }, 1200);
 
     return () => clearTimeout(timer);
-  }, [fadeAnim, scaleAnim, progressAnim]);
+  }, [fadeAnim, scaleAnim, textSlideAnim, textOpacityAnim, pulseAnim, progressAnim]);
 
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -102,30 +195,66 @@ export default function App() {
             style={styles.webview}
             javaScriptEnabled
             domStorageEnabled
+            cacheEnabled
+            cacheMode="LOAD_DEFAULT"
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
             allowFileAccess
             allowFileAccessFromFileURLs
+            allowUniversalAccessFromFileURLs
+            allowsInlineMediaPlayback
+            javaScriptCanOpenWindowsAutomatically
             mediaPlaybackRequiresUserAction={false}
             allowsBackForwardNavigationGestures
             setSupportMultipleWindows={false}
-            mixedContentMode="never"
+            mixedContentMode="compatibility"
             startInLoadingState
+            injectedJavaScript={DOWNLOAD_INTERCEPT_JS}
+            onMessage={async (event) => {
+              try {
+                const msg = JSON.parse(event.nativeEvent.data || "{}");
+                if (msg.type === "DOWNLOAD_FILE" && msg.dataUrl) {
+                  const base64 = msg.dataUrl.split(",")[1];
+                  if (!base64) return;
+                  const safeName = (msg.filename || "catalogue.pdf").replace(/[^a-zA-Z0-9._-]/g, "_");
+                  const fileUri = FileSystem.documentDirectory + safeName;
+                  await FileSystem.writeAsStringAsync(fileUri, base64, {
+                    encoding: FileSystem.EncodingType.Base64,
+                  });
+                  if (await Sharing.isAvailableAsync()) {
+                    await Sharing.shareAsync(fileUri);
+                  }
+                }
+              } catch (_) {}
+            }}
             onShouldStartLoadWithRequest={(request) => {
               const url = request?.url || "";
               if (!url) return false;
               if (
                 url.startsWith("https://catlouge.geoplanetsolution.com") ||
-                url.startsWith("about:blank")
+                url.startsWith("https://catlougeapi.geoplanetsolution.com") ||
+                url.startsWith("about:blank") ||
+                url.startsWith("blob:") ||
+                url.startsWith("data:")
               ) {
                 return true;
               }
               Linking.openURL(url).catch(() => {});
               return false;
             }}
-            onFileDownload={({ nativeEvent }) => {
-              if (nativeEvent?.downloadUrl) {
-                Linking.openURL(nativeEvent.downloadUrl).catch(() => {});
+            onFileDownload={async ({ nativeEvent }) => {
+              const downloadUrl = nativeEvent?.downloadUrl;
+              if (!downloadUrl) return;
+              try {
+                const rawName = downloadUrl.split("/").pop()?.split("?")[0] || "catalogue.pdf";
+                const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, "_");
+                const fileUri = FileSystem.documentDirectory + safeName;
+                const { uri } = await FileSystem.downloadAsync(downloadUrl, fileUri);
+                if (await Sharing.isAvailableAsync()) {
+                  await Sharing.shareAsync(uri);
+                }
+              } catch (_) {
+                Linking.openURL(downloadUrl).catch(() => {});
               }
             }}
             renderLoading={() => (
@@ -155,16 +284,29 @@ export default function App() {
               { transform: [{ scale: scaleAnim }] },
             ]}
           >
-            <View style={styles.splashBadgeOuter}>
+            <Animated.View
+              style={[
+                styles.splashBadgeOuter,
+                { transform: [{ scale: pulseAnim }] },
+              ]}
+            >
               <View style={styles.splashBadge}>
                 <Text style={styles.splashBadgeText}>CB</Text>
               </View>
-            </View>
+            </Animated.View>
 
-            <Text style={styles.splashTitle}>Catalogue Builder</Text>
-            <Text style={styles.splashSubtitle}>
-              DIGITAL STOREFRONTS & PDF STUDIO
-            </Text>
+            <Animated.View
+              style={{
+                alignItems: "center",
+                opacity: textOpacityAnim,
+                transform: [{ translateY: textSlideAnim }],
+              }}
+            >
+              <Text style={styles.splashTitle}>Catalogue Builder</Text>
+              <Text style={styles.splashSubtitle}>
+                DIGITAL STOREFRONTS & PDF STUDIO
+              </Text>
+            </Animated.View>
 
             <View style={styles.progressTrack}>
               <Animated.View

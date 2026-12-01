@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Animated,
   BackHandler,
+  Linking,
   Platform,
   StyleSheet,
   Text,
@@ -101,9 +102,30 @@ export default function App() {
             style={styles.webview}
             javaScriptEnabled
             domStorageEnabled
+            sharedCookiesEnabled
+            thirdPartyCookiesEnabled
             allowFileAccess
             allowsBackForwardNavigationGestures
+            setSupportMultipleWindows={false}
+            mixedContentMode="never"
             startInLoadingState
+            onShouldStartLoadWithRequest={(request) => {
+              const url = request?.url || "";
+              if (!url) return false;
+              if (
+                url.startsWith("https://catlouge.geoplanetsolution.com") ||
+                url.startsWith("about:blank")
+              ) {
+                return true;
+              }
+              Linking.openURL(url).catch(() => {});
+              return false;
+            }}
+            onFileDownload={({ nativeEvent }) => {
+              if (nativeEvent?.downloadUrl) {
+                Linking.openURL(nativeEvent.downloadUrl).catch(() => {});
+              }
+            }}
             renderLoading={() => (
               <View style={styles.loadingOverlay}>
                 <ActivityIndicator size="large" color="#1e3a2f" />

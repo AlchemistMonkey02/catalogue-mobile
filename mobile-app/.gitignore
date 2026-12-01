@@ -1,1 +1,7 @@
 .expo/
+node_modules/
+.env
+.env.local
+*.jks
+*.keystore
+credentials.json

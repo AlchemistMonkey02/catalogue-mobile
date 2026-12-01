@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Animated,
   BackHandler,
+  Image,
   Linking,
   PermissionsAndroid,
   Platform,
@@ -217,12 +218,17 @@ export default function App() {
                   const base64 = msg.dataUrl.split(",")[1];
                   if (!base64) return;
                   const safeName = (msg.filename || "catalogue.pdf").replace(/[^a-zA-Z0-9._-]/g, "_");
+                  const isPdf = safeName.toLowerCase().endsWith(".pdf");
                   const fileUri = FileSystem.documentDirectory + safeName;
                   await FileSystem.writeAsStringAsync(fileUri, base64, {
                     encoding: FileSystem.EncodingType.Base64,
                   });
                   if (await Sharing.isAvailableAsync()) {
-                    await Sharing.shareAsync(fileUri);
+                    await Sharing.shareAsync(fileUri, {
+                      mimeType: isPdf ? "application/pdf" : "image/png",
+                      dialogTitle: `Save or Share ${safeName}`,
+                      UTI: isPdf ? "com.adobe.pdf" : "public.png",
+                    });
                   }
                 }
               } catch (_) {}
@@ -291,7 +297,11 @@ export default function App() {
               ]}
             >
               <View style={styles.splashBadge}>
-                <Text style={styles.splashBadgeText}>CB</Text>
+                <Image
+                  source={require("./assets/icon.png")}
+                  style={styles.splashBadgeImage}
+                  resizeMode="cover"
+                />
               </View>
             </Animated.View>
 
@@ -408,6 +418,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.35,
     shadowRadius: 16,
     elevation: 10,
+  },
+  splashBadgeImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 22,
   },
   splashBadgeText: {
     color: "#ffffff",

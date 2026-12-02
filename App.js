@@ -19,6 +19,7 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
+import AnimatedSplash from "./AnimatedSplash";
 
 // Keep native splash screen visible briefly while app mounts
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -247,10 +248,10 @@ export default function App() {
     const timer = setTimeout(() => {
       Animated.timing(fadeAnim, {
         toValue: 0,
-        duration: 350,
+        duration: 400,
         useNativeDriver: true,
       }).start(() => setShowSplash(false));
-    }, 1200);
+    }, 2200);
 
     return () => clearTimeout(timer);
   }, [fadeAnim, scaleAnim, progressAnim]);
@@ -612,33 +613,7 @@ export default function App() {
         </Modal>
       </SafeAreaView>
 
-      {showSplash && (
-        <Animated.View style={[styles.splashOverlay, { opacity: fadeAnim }]}>
-          <Animated.Image
-            source={require("./assets/splash-screen.jpg")}
-            style={[
-              styles.splashFullImage,
-              { transform: [{ scale: scaleAnim }] },
-            ]}
-            resizeMode="cover"
-          />
-          <View style={styles.splashProgressWrap}>
-            <View style={styles.progressTrack}>
-              <Animated.View
-                style={[
-                  styles.progressFill,
-                  {
-                    width: progressAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: ["0%", "100%"],
-                    }),
-                  },
-                ]}
-              />
-            </View>
-          </View>
-        </Animated.View>
-      )}
+      {showSplash && <AnimatedSplash opacity={fadeAnim} />}
     </SafeAreaProvider>
   );
 }

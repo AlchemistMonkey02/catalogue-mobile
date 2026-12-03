@@ -460,6 +460,7 @@ export default function App() {
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
             allowFileAccess
+            allowContentAccess
             allowFileAccessFromFileURLs
             allowUniversalAccessFromFileURLs
             allowsInlineMediaPlayback

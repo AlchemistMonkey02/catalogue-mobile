@@ -208,6 +208,8 @@ export default function App() {
 
   const [canGoBack, setCanGoBack] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [webLoaded, setWebLoaded] = useState(false);
+  const [minSplashDone, setMinSplashDone] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
   const [downloadState, setDownloadState] = useState(null); // { filename, progress }
@@ -246,15 +248,29 @@ export default function App() {
     ]).start();
 
     const timer = setTimeout(() => {
+      setMinSplashDone(true);
+    }, 2200);
+
+    const safetyTimer = setTimeout(() => {
+      setWebLoaded(true);
+      setMinSplashDone(true);
+    }, 10000);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(safetyTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (showSplash && minSplashDone && webLoaded) {
       Animated.timing(fadeAnim, {
         toValue: 0,
         duration: 400,
         useNativeDriver: true,
       }).start(() => setShowSplash(false));
-    }, 2200);
-
-    return () => clearTimeout(timer);
-  }, [fadeAnim, scaleAnim, progressAnim]);
+    }
+  }, [showSplash, minSplashDone, webLoaded, fadeAnim]);
 
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -540,7 +556,11 @@ export default function App() {
               </View>
             )}
             onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
-            onError={() => setLoadError(true)}
+            onLoadEnd={() => setWebLoaded(true)}
+            onError={() => {
+              setLoadError(true);
+              setWebLoaded(true);
+            }}
             onHttpError={(syntheticEvent) => {
               if (syntheticEvent.nativeEvent.statusCode >= 500) {
                 setLoadError(true);

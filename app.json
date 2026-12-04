@@ -11,10 +11,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash-screen.jpg",
-          "imageWidth": 280,
-          "backgroundColor": "#f4faf5",
-          "resizeMode": "contain"
+          "backgroundColor": "#f4faf5"
         }
       ],
       "expo-sharing",

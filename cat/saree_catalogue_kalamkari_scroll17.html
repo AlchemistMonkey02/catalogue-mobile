@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>साड़ी होलसेल कैटलॉग · Kalamkari Scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--paper:#f3e6cc;--ink:#3a1f10;--indigo:#1f3a5f;--rust:#a44a1f;--leaf:#4b6b3a;--gold:#b98a2e}
+  body{background:#4d3b2b;padding:20px 0;font-family:'Poppins','Noto Sans Devanagari',sans-serif;color:var(--ink)}
+  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  .page::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),repeating-linear-gradient(90deg,rgba(90,60,30,.03) 0 1px,transparent 1px 4px);pointer-events:none}
+  @media print{body{background:none;padding:0}.page{margin:0;box-shadow:none;page-break-after:always}}
+  .border{position:absolute;inset:7mm;border:1.5px solid var(--indigo);pointer-events:none}
+  .border::after{content:"";position:absolute;inset:1.5mm;border:.5px solid var(--gold)}
+
+  /* COVER: hanging scroll */
+  .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .rod{position:absolute;top:12mm;left:22mm;right:22mm;height:5mm;border-radius:3mm;background:linear-gradient(#8a5a2b,#5a3416)}
+  .rod::before,.rod::after{content:"";position:absolute;top:-3mm;width:9mm;height:11mm;border-radius:2mm;background:#5a3416}
+  .rod::before{left:-4mm}.rod::after{right:-4mm}
+  .cover .sc{margin-top:22mm;width:150mm;padding:18mm 12mm;background:var(--paper);border:3mm solid var(--indigo);box-shadow:0 3mm 8mm rgba(0,0,0,.25)}
+  .cover .sc h1{font:800 38pt 'Noto Sans Devanagari';color:var(--indigo);line-height:1.15}
+  .cover .sc h1 small{display:block;font:italic 700 17pt 'Cormorant Garamond';color:var(--rust);margin-top:3mm}
+  .cover .sc .motif{font:400 22pt 'Noto Sans Devanagari';color:var(--gold);letter-spacing:.3em;margin:8mm 0}
+  .cover .sc p{font:600 10pt 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+  .cover .sc .dv{font:400 9.5pt 'Noto Sans Devanagari';margin-top:4mm}
+  .cover .tail{position:absolute;bottom:12mm;left:0;right:0;font:700 8pt 'Poppins';letter-spacing:.22em;color:var(--indigo)}
+
+  /* PRODUCT: hanging card */
+  .prod{display:flex;flex-direction:column;align-items:center;padding:12mm 16mm}
+  .prod .rod{position:absolute;top:10mm;left:14mm;right:14mm;height:3.5mm;border-radius:2mm;background:linear-gradient(#8a5a2b,#5a3416)}
+  .prod .hdr{margin-top:8mm;width:100%;display:flex;justify-content:space-between;font:700 8.5pt 'Poppins';letter-spacing:.14em;color:var(--indigo)}
+  .prod .card{margin-top:4mm;width:150mm;background:#fffaf0;border:2.5mm solid var(--rust);box-shadow:0 3mm 7mm rgba(60,30,10,.25);padding:4mm;position:relative}
+  .prod .pic{height:150mm;background:var(--c);position:relative;overflow:hidden;border:1px solid var(--gold)}
+  .prod .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.2),transparent 65%)}
+  .prod .pic .tag{position:absolute;left:50%;top:4mm;transform:translateX(-50%);background:var(--paper);color:var(--indigo);font:700 8pt 'Poppins';letter-spacing:.14em;padding:1mm 4mm;z-index:2;border:1px solid var(--gold)}
+  .prod .title{margin-top:5mm;text-align:center}
+  .prod .hi{font:800 19pt 'Noto Sans Devanagari';color:var(--indigo);line-height:1.2}
+  .prod .en{font:italic 700 12.5pt 'Cormorant Garamond';color:var(--rust);margin-top:1mm}
+  .prod .pr{margin-top:3mm;font:800 15pt 'Poppins';color:var(--leaf)}
+  .prod .pr small{font:400 8pt 'Noto Sans Devanagari';color:var(--ink);margin-left:2mm}
+  .prod .info{margin-top:5mm;width:150mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .prod .box{border:1px solid var(--gold);background:rgba(255,250,240,.7);padding:3mm 3.5mm;text-align:center}
+  .prod .box b{display:block;font:700 7pt 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+  .prod .box .h{font:600 9.5pt 'Noto Sans Devanagari';margin-top:1mm}
+  .prod .box .e{font:400 7.5pt 'Poppins';color:#6a5340;margin-top:.5mm}
+  .prod .pg{position:absolute;bottom:9mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font:600 7pt 'Poppins';letter-spacing:.1em;color:#7a6250}
+
+  /* QR (second-last) */
+  .qrp{text-align:center;padding:24mm 20mm}
+  .qrp h2{font:800 28pt 'Noto Sans Devanagari';color:var(--indigo)}
+  .qrp .en{font:italic 700 14pt 'Cormorant Garamond';color:var(--rust);margin-top:2mm}
+  .qrp .qg{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:12mm}
+  .qrp .qc{background:#fffaf0;border:2.5mm solid var(--indigo);padding:7mm 4mm;box-shadow:0 2mm 5mm rgba(60,30,10,.2)}
+  .qrp .qb{width:44mm;height:44mm;margin:0 auto 4mm}
+  .qrp .qb img,.qrp .qb canvas{width:44mm!important;height:44mm!important}
+  .qrp .qc h3{font:800 12pt 'Noto Sans Devanagari';color:var(--indigo)}
+  .qrp .qc small{font:400 7.5pt 'Poppins';color:#6a5340;display:block;margin-top:1mm;word-break:break-all}
+
+  /* ADDRESS (last) */
+  .addr{padding:22mm 20mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .addr h2{font:800 26pt 'Noto Sans Devanagari';color:var(--indigo)}
+  .addr .en{font:italic 700 13pt 'Cormorant Garamond';color:var(--rust);margin-top:2mm}
+  .addr .list{margin-top:10mm;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .addr .it{background:#fffaf0;border:1.5px solid var(--gold);padding:5mm;text-align:left}
+  .addr .it b{display:block;font:700 7.5pt 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+  .addr .it .h{font:600 10pt 'Noto Sans Devanagari';margin-top:1.5mm;color:var(--indigo)}
+  .addr .it .e{font:400 9pt 'Poppins';margin-top:1mm}
+  .addr .note{margin-top:auto;font:600 11pt 'Noto Sans Devanagari';color:var(--leaf)}
+  .addr .note small{display:block;font:italic 600 11pt 'Cormorant Garamond';color:var(--rust);margin-top:2mm}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="border"></div>
+  <div class="rod"></div>
+  <div class="sc">
+    <h1>बुनाई की कहानी <small>The Weave Story</small></h1>
+    <div class="motif">✦ ✦ ✦</div>
+    <p>Saree Wholesale · 31 Designs</p>
+    <p class="dv">डिज़ाइन #0001 – #0031 · सीधे निर्माता से</p>
+  </div>
+  <div class="tail">POWERLOOM · DIRECT MANUFACTURER · 2026</div>
+</section>
+
+<!-- PRODUCTS -->
+<div id="products"></div>
+
+<!-- SECOND LAST: QR -->
+<section class="page qrp">
+  <div class="border"></div>
+  <h2>स्कैन करें और जुड़ें</h2>
+  <p class="en">Scan &amp; Connect</p>
+  <div class="qg">
+    <div class="qc"><div class="qb" id="qWA"></div><h3>व्हाट्सएप</h3><small>WhatsApp · wa.me/919911503020</small></div>
+    <div class="qc"><div class="qb" id="qMail"></div><h3>ईमेल</h3><small>paramparathreads.wholesale@gmail.com</small></div>
+    <div class="qc"><div class="qb" id="qCall"></div><h3>कॉल करें</h3><small>Call · +91 9911503020</small></div>
+    <div class="qc"><div class="qb" id="qCat"></div><h3>ऑर्डर अनुरोध</h3><small>Order · डिज़ाइन नंबर भेजें</small></div>
+  </div>
+</section>
+
+<!-- LAST: ADDRESS -->
+<section class="page addr">
+  <div class="border"></div>
+  <h2>संपर्क और पता</h2>
+  <div class="en">Contact &amp; Address</div>
+  <div class="list">
+    <div class="it"><b>WhatsApp / Call</b><div class="h">व्हाट्सएप / कॉल</div><div class="e">+91 9911503020 · +91 9066804666</div></div>
+    <div class="it"><b>Email</b><div class="h">ईमेल</div><div class="e">paramparathreads.wholesale@gmail.com</div></div>
+    <div class="it"><b>GSTIN</b><div class="h">जीएसटी नंबर</div><div class="e">07TXRPS8791D1Z4</div></div>
+    <div class="it"><b>Udyam Reg. No.</b><div class="h">उद्यम पंजीकरण</div><div class="e">UDYAM-DL-09-0050772</div></div>
+    <div class="it" style="grid-column:span 2"><b>Address</b><div class="h">पता</div><div class="e">15 16-1A, 21st Mile Stone, Malle Nalsandra, Jigani, Karnataka 560083</div></div>
+  </div>
+  <div class="note">
+    अग्रिम भुगतान पर ऑर्डर · रंग मिश्रित हो सकते हैं · केवल थोक व्यापार के लिए
+    <small>Advance payment par order · Colours may be assorted · Wholesale only</small>
+  </div>
+</section>
+
+<script>
+/* [English name, Hindi name, price, fabric EN, fabric HI, work EN, work HI, color] */
+const P = [
+["Art Silk Banarasi with Swarovski","आर्ट सिल्क बनारसी स्वारोवस्की",1400,"Soft satin","सॉफ्ट सैटिन","Goti zari jaal","गोटी ज़री जाल","#1f5f73"],
+["Satin Banarasi Jacquard","सैटिन बनारसी जैक्वार्ड",1400,"Satin polyester","सैटिन पॉलिएस्टर","Antique zari buttas","एंटीक ज़री बूटा","#5f7d4b"],
+["Dola Silk Meena Jaal","डोला सिल्क मीना जाल",1365,"Dola silk","डोला सिल्क","Firoza meena buttas","फ़िरोज़ा मीना बूटे","#b8864a"],
+["Chandni Dola Silk","चाँदनी डोला सिल्क",1365,"Dola silk, polyester base","डोला सिल्क","Silver zari buttas","चाँदी ज़री बूटे","#c7a37a"],
+["Premium Satin Banarasi","प्रीमियम सैटिन बनारसी",1230,"5-ply soft satin","5-प्लाई सॉफ्ट सैटिन","Pearl goti jaal","मोती गोटी जाल","#2d4f4a"],
+["Pastel Banarasi Brocade","पेस्टल बनारसी ब्रोकेड",1200,"Polyester, Karishma thread","पॉलिएस्टर, करिश्मा धागा","Navy-gold aanchal","नेवी-गोल्ड आँचल","#4a2a6b"],
+["Art Silk Antique Butti","आर्ट सिल्क एंटीक बूटी",1200,"Polyester","पॉलिएस्टर","Antique gold buttis","एंटीक गोल्ड बूटी","#16302c"],
+["Satin Jacquard Silver Border","सैटिन जैक्वार्ड सिल्वर बॉर्डर",1070,"5-ply soft satin","5-प्लाई सैटिन","Silver zari aanchal","चाँदी ज़री आँचल","#9a6b3a"],
+["Kanak Tissue Silk","कनक टिश्यू सिल्क",765,"Tissue silk","टिश्यू सिल्क","Zari-by-zari weave","ज़री-बाय-ज़री बुनाई","#c7a37a"],
+["Linen Banana Silk","लिनन बनाना सिल्क",720,"Linen mix","लिनन मिश्रण","Rose gold leaf buttas","रोज़ गोल्ड पत्ती बूटे","#5f7d4b"],
+["Premium Black Satin","प्रीमियम ब्लैक सैटिन",660,"Satin polyester","सैटिन पॉलिएस्टर","Silver zari border","चाँदी ज़री बॉर्डर","#1c1c1c"],
+["Mansi Cotton Silk Leheriya","मानसी कॉटन सिल्क लहरिया",660,"Cotton-silk blend","कॉटन-सिल्क","Golden leheriya waves","सुनहरी लहरिया","#8a2a4d"],
+["Satin Jacquard Zari Paisley","सैटिन जैक्वार्ड पैस्ले",635,"Satin polyester","सैटिन पॉलिएस्टर","Antique zari kairi","एंटीक ज़री कैरी","#4a2a6b"],
+["Cotton Banana Silk","कॉटन बनाना सिल्क",570,"Breathable cotton","सांस लेने वाला कॉटन","Rose gold buttas","रोज़ गोल्ड बूटे","#7a4f22"],
+["Cotton Kota Maheshwari","कॉटन कोटा माहेश्वरी",570,"Cotton Kota","कॉटन कोटा","Diamond zari buttas","हीरा ज़री बूटे","#5d3a1a"],
+["Bright Softy Silk","ब्राइट सॉफ्टी सिल्क",540,"Softy Ventex silk","सॉफ्टी वेंटेक्स","Chakra-floral buttas","चक्र-फूल बूटे","#3e5b3a"],
+["Kota Doria Patola","कोटा डोरिया पटोला",530,"Pure cotton Kota doria","शुद्ध कोटा डोरिया","Patola border","पटोला बॉर्डर","#8a6a3d"],
+["Kota Brocade Contrast","कोटा ब्रोकेड कॉन्ट्रास्ट",500,"Brocade on Kota","कोटा ब्रोकेड","Maroon zari border","मरून ज़री बॉर्डर","#a0575f"],
+["Art Silk Hazara Butti","आर्ट सिल्क हज़ारा बूटी",570,"Fine polyester silk","बारीक पॉलिएस्टर सिल्क","Meenakari border","मीनाकारी बॉर्डर","#2b3f8f"],
+["Cotton Slub Kota","कॉटन स्लब कोटा",480,"Cotton slub Kota","कॉटन स्लब कोटा","Rose gold border","रोज़ गोल्ड बॉर्डर","#c9a27a"],
+["Acrylic Silk Paithani","एक्रिलिक सिल्क पैठणी",570,"Reliance acrylic yarn","रिलायंस एक्रिलिक","Peacock buttas","मोर बूटे","#8a2a4d"],
+["Softy Silk Full Zari","सॉफ्टी सिल्क फुल ज़री",480,"Soft art silk","सॉफ्ट आर्ट सिल्क","Round gold buttas","गोल सुनहरे बूटे","#2d4f4a"],
+["Brocade Chakra Butta","ब्रोकेड चक्र बूटा",480,"Brocade polyester","ब्रोकेड पॉलिएस्टर","Chakra buttas","चक्र बूटे","#4a2a6b"],
+["Art Silk Butti","आर्ट सिल्क बूटी",525,"Polyester","पॉलिएस्टर","Scattered zari buttis","बिखरे ज़री बूटे","#2b3f8f"],
+["Poly Silk Peacock","पॉली सिल्क मोर",570,"Polyester silk","पॉलिएस्टर सिल्क","Peacock embroidery","मोर कढ़ाई","#1c1c1c"],
+["Butter-Finish Satin","बटर-फ़िनिश सैटिन",1070,"5-ply satin","5-प्लाई सैटिन","Goti aanchal","गोटी आँचल","#8a2a4d"],
+["Kalyani Banarasi Zari","कल्याणी बनारसी ज़री",720,"Banarasi-style art silk","बनारसी स्टाइल सिल्क","Gold Mughal buttas","सुनहरे मुगल बूटे","#a84a2f"],
+["Satin Sambalpuri","सैटिन संबलपुरी",1080,"4-ply satin","4-प्लाई सैटिन","Triple-butti design","ट्रिपल-बूटी डिज़ाइन","#a84a2f"],
+["Soft Satin Dual-Tone","सॉफ्ट सैटिन ड्यूल-टोन",1200,"5-ply satin","5-प्लाई सैटिन","Silver-gold buttas","चाँदी-सोने बूटे","#4a2a6b"],
+["Rimjhim Cotton Silk","रिमझिम कॉटन सिल्क",820,"Cotton silk","कॉटन सिल्क","Kanjivaram border","कांजीवरम बॉर्डर","#8a2a4d"],
+["Cotton Silk Zari","कॉटन सिल्क ज़री",820,"Cotton silk","कॉटन सिल्क","Sona-rupa leaf buttas","सोना-रूपा पत्ती बूटे","#3b2314"]
+];
+const TOTAL = P.length;
+const pad = n => String(n).padStart(4,'0');
+
+document.getElementById('products').innerHTML = P.map((p,i)=>`
+<section class="page prod">
+  <div class="border"></div>
+  <div class="rod"></div>
+  <div class="hdr"><span>डिज़ाइन #${pad(i+1)}</span><span>${String(i+1).padStart(2,'0')} / ${TOTAL}</span></div>
+  <div class="card">
+    <div class="pic" style="--c:linear-gradient(160deg,${p[7]},#1a0f08)"><div class="tag">SAREE #${pad(i+1)}</div></div>
+  </div>
+  <div class="title">
+    <div class="hi">${p[1]}</div>
+    <div class="en">${p[0]}</div>
+    <div class="pr">₹ ${p[2]}<small>प्रति पीस · GST अलग</small></div>
+  </div>
+  <div class="info">
+    <div class="box"><b>Fabric</b><div class="h">${p[4]}</div><div class="e">${p[3]}</div></div>
+    <div class="box"><b>Kaam · Work</b><div class="h">${p[6]}</div><div class="e">${p[5]}</div></div>
+  </div>
+  <div class="pg"><span>PARAMPARA THREADS · परंपरा थ्रेड्स</span><span>${i+3}</span></div>
+</section>`).join('');
+
+function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#1f3a5f",colorLight:"#ffffff"});}catch(e){}}
+qr("qWA","https://wa.me/919911503020?text=Namaste%20Parampara%20Threads");
+qr("qMail","mailto:paramparathreads.wholesale@gmail.com");
+qr("qCall","tel:+919911503020");
+qr("qCat","https://wa.me/919911503020?text=Design%20number%20bhejna%20hai");
+</script>
+</body>
+</html>

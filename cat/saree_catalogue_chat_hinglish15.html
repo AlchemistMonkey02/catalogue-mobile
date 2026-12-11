@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saree Catalogue – Chat Style (Hinglish)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Caveat:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--wa:#075e54;--wa2:#128c7e;--bg:#e5ddd5;--out:#dcf8c6;--in:#ffffff;--tick:#34b7f1;--ink:#111b21;--gold:#e8b04b}
+  body{background:#444;padding:20px 0;font-family:'Nunito',sans-serif;color:var(--ink)}
+  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .page::before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle,#cfc6bc 1px,transparent 1.2px);background-size:9mm 9mm}
+  @media print{body{background:none;padding:0}.page{margin:0;box-shadow:none;page-break-after:always}}
+
+  .head{position:absolute;top:0;left:0;right:0;height:22mm;background:var(--wa);color:#fff;display:flex;align-items:center;gap:4mm;padding:0 8mm;z-index:3}
+  .head .av{width:12mm;height:12mm;border-radius:50%;background:var(--gold);color:var(--wa);display:flex;align-items:center;justify-content:center;font:800 11pt 'Poppins'}
+  .head .nm{font:700 11pt 'Poppins'}
+  .head .st{font:400 8pt 'Nunito';opacity:.85}
+  .feed{position:absolute;top:24mm;bottom:12mm;left:8mm;right:8mm;display:flex;flex-direction:column;gap:3mm;z-index:2}
+  .time{align-self:center;background:#fff8;color:#54656f;font:600 7.5pt 'Nunito';padding:1mm 3mm;border-radius:2mm;box-shadow:0 .3mm .6mm rgba(0,0,0,.1)}
+  .bub{max-width:88%;background:var(--in);border-radius:3mm;padding:3mm 4mm;box-shadow:0 .5mm 1.2mm rgba(0,0,0,.15);position:relative;font-size:9.5pt;line-height:1.45}
+  .bub.out{align-self:flex-end;background:var(--out)}
+  .bub.in{align-self:flex-start}
+  .bub::after{content:attr(data-t);float:right;margin:2mm 0 -1mm 3mm;font:400 7pt 'Nunito';color:#667781}
+  .bub .tk{color:var(--tick);font-size:8pt;margin-left:1mm}
+  .bub h3{font:800 13pt 'Poppins';color:var(--wa);margin-bottom:1mm}
+  .bub .hn{font:700 12pt 'Nunito';color:#333}
+  .bub .big{font:800 17pt 'Poppins';color:var(--wa)}
+  .bub b{color:#333}
+  .pic{height:58mm;border-radius:2mm;margin:1mm 0 2mm;background:var(--c);position:relative;overflow:hidden}
+  .pic span{position:absolute;bottom:2mm;left:3mm;background:#0008;color:#fff;font:700 8pt 'Poppins';padding:.8mm 2.5mm;border-radius:2mm}
+  .sticker{font:700 9pt 'Caveat';font-size:14pt;color:#7a4b0a;transform:rotate(-2deg);display:inline-block;margin-top:1mm}
+  .foot{position:absolute;bottom:0;left:0;right:0;height:12mm;background:#f0f0f0;display:flex;align-items:center;gap:3mm;padding:0 6mm;z-index:3}
+  .foot .inp{flex:1;background:#fff;border-radius:99px;height:7mm;padding:0 4mm;font:400 8pt 'Nunito';color:#8696a0;display:flex;align-items:center}
+  .foot .mic{width:8mm;height:8mm;border-radius:50%;background:var(--wa2)}
+
+  /* COVER */
+  .cover .feed{top:30mm;bottom:auto}
+  .cover .hero{height:120mm;border-radius:3mm;background:radial-gradient(circle at 40% 30%,#ffd98a,#d44d6b 60%,#5a1636);position:relative;overflow:hidden;margin-bottom:2mm}
+  .cover .hero h1{position:absolute;left:6mm;right:6mm;bottom:8mm;font:700 36pt 'Caveat';color:#fff;line-height:1;text-shadow:0 1mm 3mm rgba(0,0,0,.4)}
+  .cover .hero h1 span{color:#ffe08a}
+
+  /* QR */
+  .qrp .feed{top:28mm}
+  .qr-row{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .qr-row .bub{max-width:100%;text-align:center}
+  .qb{width:40mm;height:40mm;margin:2mm auto}
+  .qb img,.qb canvas{width:40mm!important;height:40mm!important}
+
+  /* ADDRESS */
+  .addr .feed{top:28mm}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER (chat opening) -->
+<section class="page cover">
+  <div class="head"><div class="av">PT</div><div><div class="nm">Parampara Threads</div><div class="st">online · saree wholesale</div></div></div>
+  <div class="feed">
+    <div class="time">Aaj</div>
+    <div class="bub in" data-t="10:02"><div class="hero"><h1>Namaste! 🙏<br><span>Naye 31 designs aa gaye</span></h1></div>
+      Powerloom ki <b>seedhi</b> saree, manufacturer se <b>direct</b>. Design #0001 se #0031 tak dekhiye.</div>
+    <div class="bub out" data-t="10:03">Wholesale rate kya hai?<span class="tk">✓✓</span></div>
+    <div class="bub in" data-t="10:03">Har saree ka rate catalogue ke andar hai. Ek <b>piece</b> par GST alag lagta hai. Aage dekhiye! 👇</div>
+  </div>
+  <div class="foot"><div class="inp">Message likhiye...</div><div class="mic"></div></div>
+</section>
+
+<!-- PRODUCT PAGES -->
+<div id="products"></div>
+
+<!-- SECOND LAST: QR -->
+<section class="page qrp">
+  <div class="head"><div class="av">QR</div><div><div class="nm">Jurein aur baat karein</div><div class="st">scan karke seedha chat kholein</div></div></div>
+  <div class="feed">
+    <div class="time">Scan karein</div>
+    <div class="bub in" data-t="">Phone ka camera khol kar neeche wale QR scan kijiye 👇</div>
+    <div class="qr-row">
+      <div class="bub out"><div class="qb" id="qWA"></div><b>WhatsApp</b><br><small>wa.me/919911503020</small></div>
+      <div class="bub out"><div class="qb" id="qMail"></div><b>Email</b><br><small>paramparathreads.wholesale@gmail.com</small></div>
+      <div class="bub out"><div class="qb" id="qCall"></div><b>Call karein</b><br><small>+91 9911503020</small></div>
+      <div class="bub out"><div class="qb" id="qCat"></div><b>Order bhejein</b><br><small>design number likh kar bhejein</small></div>
+    </div>
+  </div>
+  <div class="foot"><div class="inp">Message likhiye...</div><div class="mic"></div></div>
+</section>
+
+<!-- LAST: ADDRESS -->
+<section class="page addr">
+  <div class="head"><div class="av">PT</div><div><div class="nm">Contact aur Pata</div><div class="st">dukaan / office</div></div></div>
+  <div class="feed">
+    <div class="time">Contact</div>
+    <div class="bub in" data-t="">Order ya rate ke liye neeche di gayi details par baat kijiye. 🙏</div>
+    <div class="bub out" data-t=""><b>WhatsApp / Call:</b><br>+91 9911503020 · +91 9066804666</div>
+    <div class="bub out" data-t=""><b>Email:</b><br>paramparathreads.wholesale@gmail.com</div>
+    <div class="bub out" data-t=""><b>GSTIN:</b> 07TXRPS8791D1Z4<br><b>Udyam Reg. No.:</b> UDYAM-DL-09-0050772</div>
+    <div class="bub in" data-t=""><b>Pata:</b><br>15 16-1A, 21st Mile Stone, Malle Nalsandra, Jigani, Karnataka 560083</div>
+    <div class="bub in" data-t=""><span class="sticker">Advance payment par order hota hai. Rang mix ho sakte hain. Sirf wholesale ke liye. ✨</span></div>
+  </div>
+  <div class="foot"><div class="inp">Message likhiye...</div><div class="mic"></div></div>
+</section>
+
+<script>
+/* [name (Hinglish), price, fabric, work, color] */
+const P = [
+["Art Silk Banarasi Swarovski Work",1400,"Soft satin, poly-nylon","Goti zari jaal, Swarovski stone","#1f5f73"],
+["Satin Banarasi Jacquard",1400,"Satin polyester","Antique zari buttas, kairi pallu","#5f7d4b"],
+["Dola Silk Meena Jaal",1365,"Dola silk","Gold zari jaal, firoza meena buttas","#b8864a"],
+["Chandni Dola Silk Butta",1365,"Dola silk on polyester","Silver zari buttas","#c7a37a"],
+["Premium Satin Banarasi Jaal",1230,"5-ply soft satin","Pearl goti jaal, brocade pallu","#2d4f4a"],
+["Pastel Banarasi Brocade Pallu",1200,"Polyester, Karishma thread","Navy-gold aanchal","#4a2a6b"],
+["Art Silk Antique Butti",1200,"Polyester, Karishma thread","Antique gold buttis","#16302c"],
+["Satin Jacquard Silver Border",1070,"5-ply soft satin","Silver zari aanchal","#9a6b3a"],
+["Kanak Tissue Silk Zari-by-Zari",765,"Tissue silk","Self-tone buttas","#c7a37a"],
+["Linen Banana Silk Butta",720,"Linen mix, banana thread","Rose gold leaf buttas","#5f7d4b"],
+["Premium Black Satin Silver Border",660,"Satin polyester","Plain black, silver zari","#1c1c1c"],
+["Mansi Cotton Silk Leheriya",660,"Cotton-silk blend","Golden leheriya waves","#8a2a4d"],
+["Satin Jacquard Zari Paisley",635,"Satin polyester","Antique zari kairi border","#4a2a6b"],
+["Cotton Banana Silk Rose Gold",570,"Breathable cotton mix","Rose gold floral buttas","#7a4f22"],
+["Cotton Kota Maheshwari Style",570,"Cotton Kota, acrylic thread","Diamond zari buttas","#5d3a1a"],
+["Bright Softy Silk Full Zari",540,"Softy Ventex silk","Copper-silver chakra buttas","#3e5b3a"],
+["Kota Doria Patola",530,"Pure cotton Kota doria","Fern-leaf buttas, patola border","#8a6a3d"],
+["Kota Brocade Contrast Border",500,"Brocade on light Kota","Maroon zari border","#a0575f"],
+["Art Silk Hazara Butti Meenakari",570,"Fine polyester silk","Hazara buttis, meenakari border","#2b3f8f"],
+["Cotton Slub Kota Rose Gold",480,"Cotton slub Kota","Rose gold border, tassels","#c9a27a"],
+["Acrylic Silk Paithani Style",570,"Reliance acrylic yarn","Peacock buttas, Paithani border","#8a2a4d"],
+["Softy Silk Full Zari Butta",480,"Soft art silk, Karishma 110","Round gold buttas","#2d4f4a"],
+["Brocade Full Zari Chakra Butta",480,"Brocade polyester","Chakra buttas, blue border","#4a2a6b"],
+["Art Silk Butti Antique Border",525,"Polyester, Karishma 150","Scattered zari buttis","#2b3f8f"],
+["Poly Silk Peacock Embroidery",570,"Polyester silk","Peacock embroidery, red-gold border","#1c1c1c"],
+["Butter-Finish Satin Heavy Pallu",1070,"5-ply satin, Karishma 200","Goti aanchal, green-gold border","#8a2a4d"],
+["Kalyani Banarasi-Style Zari",720,"Banarasi-style art silk","Gold Mughal buttas, red border","#a84a2f"],
+["Satin Sambalpuri Triple Butti",1080,"4-ply satin","Triple-butti, temple border","#a84a2f"],
+["Soft Satin Dual-Tone Butta",1200,"5-ply satin, goti zari","Silver-gold buttas, green border","#4a2a6b"],
+["Rimjhim Cotton Silk Zari",820,"Cotton silk, art-silk zari","Kanjivaram border, rani pallu","#8a2a4d"],
+["Cotton Silk Zari Saree",820,"Cotton silk, zari weave","Sona-rupa leaf buttas","#3b2314"]
+];
+const TOTAL = P.length;
+const pad = n => String(n).padStart(4,'0');
+const times = ["10:04","10:05","10:06","10:07","10:08","10:09","10:10","10:11","10:12","10:13"];
+
+document.getElementById('products').innerHTML = P.map((p,i)=>`
+<section class="page prod">
+  <div class="head"><div class="av">${pad(i+1).slice(-2)}</div><div><div class="nm">Design #${pad(i+1)}</div><div class="st">${i+1} / ${TOTAL} · catalogue</div></div></div>
+  <div class="feed">
+    <div class="time">Design #${pad(i+1)}</div>
+    <div class="bub in" data-t="${times[i%10]}">
+      <div class="pic" style="--c:linear-gradient(135deg,${p[4]},#000 140%)"><span>Saree #${pad(i+1)}</span></div>
+      <h3>${p[0]}</h3>
+      <div class="big">₹ ${p[1]} <span style="font:400 9pt 'Nunito';color:#667781">per piece · GST alag</span></div>
+    </div>
+    <div class="bub out" data-t="${times[i%10]}"><b>Fabric:</b> ${p[2]}<br><b>Kaam:</b> ${p[3]}<br><b>Rate:</b> ₹${p[1]} <span class="tk">✓✓</span></div>
+    <div class="bub in" data-t="${times[i%10]}">Aur details ke liye WhatsApp karein. Rang aur latest variants available hain! 😊</div>
+  </div>
+  <div class="foot"><div class="inp">Message likhiye...</div><div class="mic"></div></div>
+</section>`).join('');
+
+function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:160,height:160,colorDark:"#075e54",colorLight:"#ffffff"});}catch(e){}}
+qr("qWA","https://wa.me/919911503020?text=Namaste%20Parampara%20Threads");
+qr("qMail","mailto:paramparathreads.wholesale@gmail.com");
+qr("qCall","tel:+919911503020");
+qr("qCat","https://wa.me/919911503020?text=Design%20number%20bhejna%20hai");
+</script>
+</body>
+</html>

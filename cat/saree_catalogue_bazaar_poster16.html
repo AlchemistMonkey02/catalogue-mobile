@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saree Catalogue – Bazaar Poster (Hinglish)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--red:#e8232f;--yel:#ffd21f;--blk:#111;--wht:#fff8ec;--blu:#1d4ed8}
+  body{background:#333;padding:20px 0;font-family:'Poppins',sans-serif;color:var(--blk)}
+  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;background:var(--wht);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  @media print{body{background:none;padding:0}.page{margin:0;box-shadow:none;page-break-after:always}}
+  .halftone{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.12) 1.2mm,transparent 1.3mm);background-size:4mm 4mm;pointer-events:none}
+  .tape{position:absolute;background:var(--yel);color:var(--blk);font:400 14pt 'Anton';padding:2mm 6mm;letter-spacing:.04em;white-space:nowrap}
+
+  /* COVER */
+  .cover{background:var(--red);color:var(--wht)}
+  .cover .big{position:absolute;left:10mm;right:10mm;top:14mm;font:400 96pt/0.86 'Anton';text-transform:uppercase;color:var(--yel);text-shadow:2mm 2mm 0 var(--blk)}
+  .cover .big span{color:var(--wht)}
+  .cover .blk{position:absolute;left:0;right:0;bottom:0;height:120mm;background:var(--blk);clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+  .cover .ct{position:absolute;left:12mm;bottom:14mm;z-index:2;color:var(--wht)}
+  .cover .ct h2{font:400 34pt 'Bebas Neue';color:var(--yel);line-height:1}
+  .cover .ct p{font:600 10pt 'Poppins';margin-top:2mm}
+  .cover .stamp{position:absolute;right:12mm;bottom:20mm;z-index:2;width:44mm;height:44mm;border-radius:50%;background:var(--yel);color:var(--blk);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font:400 16pt 'Anton';text-align:center;line-height:1}
+  .cover .stamp small{font:700 7pt 'Poppins';letter-spacing:.1em}
+
+  /* PRODUCT */
+  .prod{background:var(--wht)}
+  .prod .bar{position:absolute;top:0;left:0;right:0;height:30mm;background:var(--blk);color:var(--yel);display:flex;justify-content:space-between;align-items:center;padding:0 12mm}
+  .prod .bar .no{font:400 40pt 'Anton';letter-spacing:.02em}
+  .prod .bar .tg{font:700 9pt 'Poppins';letter-spacing:.2em;color:var(--wht)}
+  .prod .pic{position:absolute;left:12mm;top:40mm;width:116mm;height:214mm;background:var(--c);border:2.5mm solid var(--blk);transform:rotate(-1.5deg);box-shadow:3mm 3mm 0 var(--red)}
+  .prod .pic::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.18) 1.2mm,transparent 1.3mm);background-size:4mm 4mm}
+  .prod .sideinfo{position:absolute;right:10mm;top:44mm;width:72mm}
+  .prod .nm{font:400 34pt/0.95 'Anton';text-transform:uppercase;color:var(--red)}
+  .prod .pr{font:400 46pt/1 'Anton';background:var(--yel);display:block;padding:4mm 5mm;margin:5mm 0 4mm;box-shadow:1.5mm 1.5mm 0 var(--blk)}
+  .prod .pr small{display:block;font:700 8pt 'Poppins';margin-top:2mm;letter-spacing:.06em}
+  .prod .row{border-top:2px solid var(--blk);padding:4mm 0;font-size:10pt;line-height:1.45}
+  .prod .row b{display:block;font:700 8pt 'Poppins';letter-spacing:.16em;color:var(--blu);margin-bottom:1mm}
+  .prod .foot{position:absolute;left:0;right:0;bottom:0;height:14mm;background:var(--red);color:var(--wht);display:flex;align-items:center;justify-content:space-between;padding:0 12mm;font:700 9pt 'Poppins';letter-spacing:.12em}
+  .prod .foot span:last-child{font:400 16pt 'Anton';color:var(--yel)}
+
+  /* QR */
+  .qrp{background:var(--yel)}
+  .qrp h2{position:absolute;left:12mm;top:14mm;font:400 80pt/0.9 'Anton';text-transform:uppercase;color:var(--blk)}
+  .qrp .grid{position:absolute;left:12mm;right:12mm;top:80mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+  .qrp .card{background:var(--wht);border:2.5mm solid var(--blk);padding:6mm 4mm;text-align:center;box-shadow:2mm 2mm 0 var(--blk)}
+  .qrp .qb{width:44mm;height:44mm;margin:0 auto 3mm}
+  .qrp .qb img,.qrp .qb canvas{width:44mm!important;height:44mm!important}
+  .qrp .card h3{font:400 18pt 'Anton';text-transform:uppercase;color:var(--red)}
+  .qrp .card small{font:600 7.5pt 'Poppins';word-break:break-all;display:block;margin-top:1mm}
+  .qrp .say{position:absolute;left:12mm;right:12mm;bottom:14mm;font:400 26pt 'Anton';text-transform:uppercase;color:var(--blk);text-align:center}
+
+  /* ADDRESS */
+  .addr{background:var(--blk);color:var(--wht)}
+  .addr h2{position:absolute;left:12mm;top:14mm;font:400 72pt/0.9 'Anton';text-transform:uppercase;color:var(--yel)}
+  .addr .list{position:absolute;left:12mm;right:12mm;top:62mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .addr .it{border-left:3mm solid var(--red);padding:2mm 4mm}
+  .addr .it b{display:block;font:400 13pt 'Bebas Neue';letter-spacing:.06em;color:var(--yel)}
+  .addr .it span{font:400 10pt 'Poppins';line-height:1.5}
+  .addr .strip{position:absolute;left:0;right:0;bottom:0;height:28mm;background:var(--red);display:flex;align-items:center;justify-content:center;font:400 22pt 'Anton';text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="halftone"></div>
+  <div class="big">Naye <span>31</span><br>Saree<br>Designs!</div>
+  <div class="blk"></div>
+  <div class="ct"><h2>Powerloom Wholesale</h2><p>Seedha manufacturer se · Design #0001 – #0031</p></div>
+  <div class="stamp"><small>DIRECT</small>₹200+<small>PER PIECE</small></div>
+</section>
+
+<!-- PRODUCTS -->
+<div id="products"></div>
+
+<!-- SECOND LAST: QR -->
+<section class="page qrp">
+  <h2>Scan<br>Karo!</h2>
+  <div class="grid">
+    <div class="card"><div class="qb" id="qWA"></div><h3>WhatsApp</h3><small>wa.me/919911503020</small></div>
+    <div class="card"><div class="qb" id="qMail"></div><h3>Email</h3><small>paramparathreads.wholesale@gmail.com</small></div>
+    <div class="card"><div class="qb" id="qCall"></div><h3>Call Karo</h3><small>+91 9911503020</small></div>
+    <div class="card"><div class="qb" id="qCat"></div><h3>Order Bhejo</h3><small>design number WhatsApp par bhejo</small></div>
+  </div>
+  <div class="say">Jaldi karo, stock limited hai!</div>
+</section>
+
+<!-- LAST: ADDRESS -->
+<section class="page addr">
+  <div class="halftone" style="opacity:.4"></div>
+  <h2>Pata<br>Aur Sampark</h2>
+  <div class="list">
+    <div class="it"><b>WhatsApp / Call</b><span>+91 9911503020<br>+91 9066804666</span></div>
+    <div class="it"><b>Email</b><span>paramparathreads.wholesale@gmail.com</span></div>
+    <div class="it"><b>GSTIN</b><span>07TXRPS8791D1Z4</span></div>
+    <div class="it"><b>Udyam Reg. No.</b><span>UDYAM-DL-09-0050772</span></div>
+    <div class="it" style="grid-column:span 2"><b>Pata</b><span>15 16-1A, 21st Mile Stone, Malle Nalsandra, Jigani, Karnataka 560083</span></div>
+    <div class="it" style="grid-column:span 2"><b>Shart</b><span>Advance payment par order · Rang mix ho sakte hain · Sirf wholesale ke liye</span></div>
+  </div>
+  <div class="strip">Seedha Manufacturer · Pure Quality</div>
+</section>
+
+<script>
+/* [name, price, fabric, work, color] */
+const P = [
+["Art Silk Banarasi Swarovski",1400,"Soft satin, poly-nylon","Goti zari jaal, Swarovski stone","#1f5f73"],
+["Satin Banarasi Jacquard",1400,"Satin polyester","Antique zari buttas, kairi pallu","#5f7d4b"],
+["Dola Silk Meena Jaal",1365,"Dola silk","Gold zari jaal, firoza meena buttas","#b8864a"],
+["Chandni Dola Silk Butta",1365,"Dola silk on polyester","Silver zari buttas","#c7a37a"],
+["Premium Satin Banarasi",1230,"5-ply soft satin","Pearl goti jaal, brocade pallu","#2d4f4a"],
+["Pastel Banarasi Brocade",1200,"Polyester, Karishma thread","Navy-gold aanchal","#4a2a6b"],
+["Art Silk Antique Butti",1200,"Polyester, Karishma thread","Antique gold buttis","#16302c"],
+["Satin Jacquard Silver Border",1070,"5-ply soft satin","Silver zari aanchal","#9a6b3a"],
+["Kanak Tissue Silk",765,"Tissue silk, zari warp-weft","Self-tone buttas","#c7a37a"],
+["Linen Banana Silk Butta",720,"Linen mix, banana thread","Rose gold leaf buttas","#5f7d4b"],
+["Premium Black Satin",660,"Satin polyester","Plain black, silver zari","#1c1c1c"],
+["Mansi Cotton Silk Leheriya",660,"Cotton-silk blend","Golden leheriya waves","#8a2a4d"],
+["Satin Jacquard Paisley",635,"Satin polyester","Antique zari kairi border","#4a2a6b"],
+["Cotton Banana Silk",570,"Breathable cotton mix","Rose gold floral buttas","#7a4f22"],
+["Cotton Kota Maheshwari",570,"Cotton Kota, acrylic thread","Diamond zari buttas","#5d3a1a"],
+["Bright Softy Silk",540,"Softy Ventex silk","Copper-silver chakra buttas","#3e5b3a"],
+["Kota Doria Patola",530,"Pure cotton Kota doria","Fern-leaf buttas, patola border","#8a6a3d"],
+["Kota Brocade Contrast",500,"Brocade on light Kota","Maroon zari border","#a0575f"],
+["Art Silk Hazara Butti",570,"Fine polyester silk","Hazara buttis, meenakari border","#2b3f8f"],
+["Cotton Slub Kota",480,"Cotton slub Kota","Rose gold border, tassels","#c9a27a"],
+["Acrylic Silk Paithani",570,"Reliance acrylic yarn","Peacock buttas, Paithani border","#8a2a4d"],
+["Softy Silk Full Zari",480,"Soft art silk, Karishma 110","Round gold buttas","#2d4f4a"],
+["Brocade Chakra Butta",480,"Brocade polyester","Chakra buttas, blue border","#4a2a6b"],
+["Art Silk Butti Antique",525,"Polyester, Karishma 150","Scattered zari buttis","#2b3f8f"],
+["Poly Silk Peacock",570,"Polyester silk","Peacock embroidery, red-gold border","#1c1c1c"],
+["Butter-Finish Satin",1070,"5-ply satin, Karishma 200","Goti aanchal, green-gold border","#8a2a4d"],
+["Kalyani Banarasi Zari",720,"Banarasi-style art silk","Gold Mughal buttas, red border","#a84a2f"],
+["Satin Sambalpuri",1080,"4-ply satin","Triple-butti, temple border","#a84a2f"],
+["Soft Satin Dual-Tone",1200,"5-ply satin, goti zari","Silver-gold buttas, green border","#4a2a6b"],
+["Rimjhim Cotton Silk",820,"Cotton silk, art-silk zari","Kanjivaram border, rani pallu","#8a2a4d"],
+["Cotton Silk Zari",820,"Cotton silk, zari weave","Sona-rupa leaf buttas","#3b2314"]
+];
+const TOTAL = P.length;
+const pad = n => String(n).padStart(4,'0');
+
+document.getElementById('products').innerHTML = P.map((p,i)=>`
+<section class="page prod">
+  <div class="halftone"></div>
+  <div class="bar"><span class="no">#${pad(i+1)}</span><span class="tg">NAYA DESIGN · ${String(i+1).padStart(2,'0')} / ${TOTAL}</span></div>
+  <div class="pic" style="--c:linear-gradient(135deg,${p[4]},#000 140%)"></div>
+  <div class="sideinfo">
+    <div class="nm">${p[0]}</div>
+    <div class="pr">₹${p[1]}<small>PER PIECE · GST ALAG</small></div>
+    <div class="row"><b>FABRIC</b>${p[2]}</div>
+    <div class="row"><b>KAAM</b>${p[3]}</div>
+    <div class="row"><b>RATE</b>₹${p[1]} per piece · WhatsApp par confirm karein</div>
+  </div>
+  <div class="foot"><span>PARAMPARA THREADS</span><span>${i+3}</span></div>
+</section>`).join('');
+
+function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#111111",colorLight:"#ffffff"});}catch(e){}}
+qr("qWA","https://wa.me/919911503020?text=Namaste%20Parampara%20Threads");
+qr("qMail","mailto:paramparathreads.wholesale@gmail.com");
+qr("qCall","tel:+919911503020");
+qr("qCat","https://wa.me/919911503020?text=Design%20number%20bhejna%20hai");
+</script>
+</body>
+</html>

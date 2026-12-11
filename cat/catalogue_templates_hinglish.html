@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue Templates – Hinglish Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Poppins:wght@300;400;600;700&family=Montserrat:wght@300;500;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Bebas+Neue&family=Lora:ital@0,400;1,500&family=Cinzel:wght@400;700&family=Raleway:wght@300;500&family=Caveat:wght@600;700&family=Nunito:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;600&family=Abril+Fatface&family=Work+Sans:wght@400;600&family=Yatra+One&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#15110e;color:#f3ead8;font-family:'Poppins',sans-serif;min-height:100vh}
+
+  /* ---------- GALLERY CONTROLS ---------- */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(21,17,14,.92);backdrop-filter:blur(8px);padding:14px 18px;border-bottom:1px solid #3a2f26}
+  .bar h1{font-family:'Playfair Display';font-size:20px;color:#e8c77e;margin-bottom:10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .btn{padding:7px 14px;border-radius:999px;border:1px solid #6b5a48;background:transparent;color:#f3ead8;cursor:pointer;font:500 13px 'Poppins';transition:.2s}
+  .btn.on,.btn:hover{background:#e8c77e;color:#15110e;border-color:#e8c77e}
+  .lbl{font-size:11px;letter-spacing:.2em;color:#a8957c;text-transform:uppercase;margin-right:4px;align-self:center}
+
+  /* ---------- CATALOGUE CANVAS ---------- */
+  .stage{max-width:1100px;margin:30px auto;padding:0 14px 60px}
+  .cat{position:relative;overflow:hidden;border-radius:18px;background:var(--bg);color:var(--ink);font-family:var(--body)}
+  .cover{padding:80px 30px;text-align:center;background:var(--cover);color:var(--coverInk);position:relative}
+  .cover .brand{font-family:var(--head);font-size:clamp(38px,7vw,78px);line-height:1;letter-spacing:var(--ls)}
+  .cover .tag{font-family:var(--body);font-size:15px;margin-top:14px;opacity:.9;letter-spacing:.08em}
+  .cover .meta{margin-top:26px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+  .sec{padding:50px 30px}
+  .sec h2{font-family:var(--head);font-size:clamp(26px,4vw,40px);margin-bottom:8px;color:var(--accent)}
+  .sec p.intro{max-width:640px;opacity:.85;margin-bottom:26px;font-size:15px}
+
+  .items{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .it{background:var(--card);color:var(--cardInk);border-radius:var(--radius);padding:18px;position:relative;border:var(--border)}
+  .sw{height:140px;border-radius:calc(var(--radius) - 6px);margin-bottom:14px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:var(--head);font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.4);background:var(--c)}
+  .it h3{font-family:var(--head);font-size:19px;line-height:1.2;margin-bottom:4px}
+  .it .hi{font-size:13px;color:var(--accent);font-style:italic;margin-bottom:8px}
+  .it ul{list-style:none;font-size:12.5px;opacity:.9}
+  .it ul li{padding:2px 0}
+  .it ul li::before{content:"✦ ";color:var(--accent)}
+  .price{margin-top:12px;font-family:var(--head);font-size:22px;color:var(--accent);font-weight:700}
+  .price small{font-family:var(--body);font-size:11px;opacity:.7;margin-left:4px}
+  .cta{margin-top:10px;display:inline-block;font-size:12px;padding:6px 12px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+
+  .foot{padding:40px 30px;background:var(--cover);color:var(--coverInk);text-align:center}
+  .foot .c{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:14px;font-size:14px}
+
+  /* ---------- LAYOUT VARIANTS ---------- */
+  .L-list .items{grid-template-columns:1fr}
+  .L-list .it{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+  .L-list .sw{height:100%;min-height:150px;margin:0}
+  .L-magazine .items .it:first-child{grid-column:span 2;grid-row:span 2}
+  .L-magazine .items .it:first-child .sw{height:260px}
+  .L-bento .items{grid-template-columns:repeat(4,1fr)}
+  .L-bento .it:nth-child(3n+1){grid-column:span 2}
+  .L-bento .it:nth-child(5){grid-row:span 2}
+  .L-dark .it{border:1px solid var(--accent)}
+  .L-poly .items{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .L-poly .it{background:#fff;color:#222;padding:14px 14px 22px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .L-poly .it:nth-child(odd){transform:rotate(-2deg)}
+  .L-poly .it:nth-child(even){transform:rotate(1.6deg)}
+  .L-poly .sw{border-radius:2px}
+  .L-ticket .items{grid-template-columns:1fr}
+  .L-ticket .it{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    -webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;}
+  .L-ticket .sw{width:120px;height:110px;margin:0;flex-shrink:0}
+  .L-ticket .it > div:nth-child(2){flex:1}
+  .L-edit .items{grid-template-columns:1fr 1fr}
+  .L-edit .it{border-radius:0;border-left:4px solid var(--accent);background:transparent;color:inherit}
+  .L-edit .sw{border-radius:0}
+  .L-kraft .it{box-shadow:6px 6px 0 var(--accent)}
+  .L-round .it{border-radius:28px;text-align:center}
+  .L-round .sw{border-radius:999px;height:150px;width:150px;margin:0 auto 12px}
+  .L-round .it ul{display:none}
+
+  @media (max-width:640px){
+    .L-list .it,.L-ticket .it{grid-template-columns:1fr;display:block}
+    .L-bento .items,.L-edit .items{grid-template-columns:1fr}
+    .L-magazine .items .it:first-child{grid-column:auto;grid-row:auto}
+    .L-bento .it:nth-child(n){grid-column:auto;grid-row:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>📚 Hinglish Catalogue Templates</h1>
+  <div class="row"><span class="lbl">Category</span>
+    <button class="btn on" data-cat="doria">Kota Doria Sarees</button>
+    <button class="btn" data-cat="stone">Kota Stone</button>
+    <button class="btn" data-cat="sand">Sandstone</button>
+  </div>
+  <div class="row" id="themeRow"><span class="lbl">Design</span></div>
+</div>
+
+<div class="stage"><div id="out"></div></div>
+
+<script>
+/* ============ DATA (Hinglish) ============ */
+const DATA = {
+  doria: {
+    title:"Kota Doria Collection", sub:"Halki, Hawadar, Aur Shaandar",
+    cover:"Kota Doria · Pure Cotton Ki Shaan",
+    intro:"Kota Doria ki khaas khaat wali bunai, halki aur saas lene layak. Garmi, pooja aur daily office — har mausam ke liye.",
+    items:[
+      {no:"#0017",name:"Kota Doria Patola Saree",price:530,hi:"Pooja aur office dono ke liye ek hi saree",pts:["Pure cotton Kota doria","Khat square-check bunai","Patola border, teal-brown"],c:"#8a6a3d"},
+      {no:"#0015",name:"Cotton Kota Maheshwari Style",price:570,hi:"Halki, saaf, roz pehnne layak",pts:["Cotton Kota, acrylic thread","Hire jaisi diamond buttas","Chaudi zari border"],c:"#5b2a63"},
+      {no:"#0018",name:"Kota Brocade – Contrast Border",price:500,hi:"Office party mein bhi jachti hai",pts:["Brocade weave on light Kota","Maroon zari border aur pallu","Structured drape"],c:"#a0575f"},
+      {no:"#0020",name:"Cotton Slub Kota – Rose Gold",price:480,hi:"Simple, saaf aur bahut comfortable",pts:["Cotton slub Kota","Rose gold zari border","Tasseled edges"],c:"#c9a27a"}
+    ]
+  },
+  stone: {
+    title:"Kota Stone Collection", sub:"Natural • Durable • Timeless",
+    cover:"Kota Stone · Prakritik Patthar, Pakki Pehchaan",
+    intro:"Kota Stone ek fine-grained limestone hai jo Rajasthan ke Kota se aata hai. Bhari traffic bhi sambhaale, aur geeli jagah par bhi pakad banaaye rakhe.",
+    items:[
+      {no:"KS-01-NGKS",name:"Kota Stone Natural Green",price:85,hi:"Hari-slate jaisi naachur, bahut khoobsurat",pts:["2×2 ft & 2×4 ft","18–20 mm moti","Semi / High / Mirror Polish"],c:"#4e6b57"},
+      {no:"KS-02-NYKS",name:"Kota Stone Natural Yellow",price:90,hi:"Garmahat wale rang, sunehri jaisi chamak",pts:["Interior aur courtyard ke liye","Heat resistant","Leather, Mirror, Semi-Polish"],c:"#d9b25b"},
+      {no:"KS-03-MRKS",name:"Mandana Red Natural Stone",price:95,hi:"Terracotta lal, monsoon mein bhi pakad",pts:["Abrasion resistant","Water absorption < 0.5%","Rough aur Leather finish"],c:"#a4502f"},
+      {no:"KS-04-CBKS",name:"Kota Stone Charcoal Black",price:110,hi:"Modern aur luxury lobby ki pehchaan",pts:["Staircase aur flooring","Mirror, Leather, Satin","Stain resistant"],c:"#2a2a2d"},
+      {no:"KS-05-NGKS",name:"Kota Stone Natural Grey",price:88,hi:"Neutral grey, har palette se milta hai",pts:["Radial, Diamond, Square CNC","Density 2.68 g/cm³","Low maintenance"],c:"#7b8286"},
+      {no:"KS-06-NBKS",name:"Kota Stone Natural Blue",price:92,hi:"Pool aur luxury verandah ke liye ethereal",pts:["Mohs 3.5–4.0","High slip resistance","Swimming pool ke liye best"],c:"#4f7ca0"}
+    ]
+  },
+  sand: {
+    title:"Sandstone Collection", sub:"Garam Rang, Mazboot Pakad",
+    cover:"Sandstone · Dharti Ka Naram Gahna",
+    intro:"Sandstone ki bhari bunai aur dhoop mein bhi thandi feel. Bagiche, pathway aur heritage projects ke liye behtareen.",
+    items:[
+      {no:"SS-01",name:"Jaisalmer Gold Sandstone",price:0,hi:"Sunehri rang, rajasthani virasat",pts:["Outdoor pathways ke liye","Anti-skid surface","Rate ke liye call karein"],c:"#c79a4b"},
+      {no:"SS-02",name:"Bansi Pink Sandstone",price:0,hi:"Gulabi aabha, garden ke liye perfect",pts:["Landscaping aur garden","Natural cleft finish","Rate ke liye call karein"],c:"#c77c7c"},
+      {no:"SS-03",name:"Dholpur Red Sandstone",price:0,hi:"Lal rang, purani imarton jaisi shaan",pts:["Heritage restoration","Rough aur Tumbled finish","Rate ke liye call karein"],c:"#9c4a33"},
+      {no:"SS-04",name:"Agra Cream Sandstone",price:0,hi:"Halka cream, sukoon wala look",pts:["Hospitality aur veranda","Honed finish","Rate ke liye call karein"],c:"#e7d6b3"}
+    ]
+  }
+};
+
+/* ============ 10 TEMPLATE DESIGNS ============ */
+const THEMES = [
+  {name:"Royal Gold", layout:"grid", head:"'Playfair Display',serif", body:"'Poppins',sans-serif", bg:"#fbf5ea", ink:"#3b2314", accent:"#a8324f", cover:"linear-gradient(135deg,#3b2314,#5a3720)", coverInk:"#fbf5ea", card:"#fff", cardInk:"#3b2314", radius:"18px", border:"none", ls:".02em"},
+  {name:"Modern Minimal", layout:"list", head:"'Montserrat',sans-serif", body:"'Montserrat',sans-serif", bg:"#ffffff", ink:"#111", accent:"#111", cover:"#111", coverInk:"#fff", card:"#fff", cardInk:"#111", radius:"4px", border:"1px solid #e5e5e5", ls:"-.02em"},
+  {name:"Heritage Cream", layout:"magazine", head:"'Cormorant Garamond',serif", body:"'Lora',serif", bg:"#f4ead6", ink:"#4a3320", accent:"#8c4b2f", cover:"#8c4b2f", coverInk:"#f4ead6", card:"#faf3e3", cardInk:"#4a3320", radius:"10px", border:"1px solid #d8c39c", ls:".01em"},
+  {name:"Bold Terracotta", layout:"bento", head:"'Bebas Neue',sans-serif", body:"'Lora',serif", bg:"#f0d9c4", ink:"#2b1a10", accent:"#b5431f", cover:"#b5431f", coverInk:"#fff4e6", card:"#fff4e6", cardInk:"#2b1a10", radius:"6px", border:"3px solid #2b1a10", ls:".06em"},
+  {name:"Dark Luxe", layout:"dark", head:"'Cinzel',serif", body:"'Raleway',sans-serif", bg:"#0d0d0f", ink:"#eee", accent:"#d4af37", cover:"linear-gradient(180deg,#1a1a1d,#000)", coverInk:"#d4af37", card:"#17171a", cardInk:"#eee", radius:"14px", border:"none", ls:".08em"},
+  {name:"Polaroid Fun", layout:"poly", head:"'Caveat',cursive", body:"'Nunito',sans-serif", bg:"#2f4d4a", ink:"#fff", accent:"#f4a261", cover:"#f4a261", coverInk:"#2f4d4a", card:"#fff", cardInk:"#222", radius:"4px", border:"none", ls:"0"},
+  {name:"Ticket Stub", layout:"ticket", head:"'Space Grotesk',sans-serif", body:"'Inter',sans-serif", bg:"#eef2f0", ink:"#0f2a24", accent:"#0f8a6b", cover:"#0f2a24", coverInk:"#eef2f0", card:"#fff", cardInk:"#0f2a24", radius:"8px", border:"none", ls:"-.02em"},
+  {name:"Editorial Serif", layout:"edit", head:"'DM Serif Display',serif", body:"'DM Sans',sans-serif", bg:"#faf9f6", ink:"#1d1d1b", accent:"#c0392b", cover:"#faf9f6", coverInk:"#1d1d1b", card:"transparent", cardInk:"#1d1d1b", radius:"0", border:"none", ls:"-.01em"},
+  {name:"Earthy Kraft", layout:"kraft", head:"'Abril Fatface',serif", body:"'Work Sans',sans-serif", bg:"#d9c3a0", ink:"#2e2415", accent:"#3e5b3a", cover:"#3e5b3a", coverInk:"#f5ead5", card:"#f5ead5", cardInk:"#2e2415", radius:"8px", border:"2px solid #2e2415", ls:".01em"},
+  {name:"Pastel Dreams", layout:"round", head:"'Yatra One',cursive", body:"'Baloo 2',sans-serif", bg:"#fdf0f5", ink:"#5a3a55", accent:"#e05d8b", cover:"linear-gradient(135deg,#ffd6e7,#d6ecff)", coverInk:"#5a3a55", card:"#fff", cardInk:"#5a3a55", radius:"26px", border:"none", ls:".01em"}
+];
+
+/* ============ RENDER ============ */
+let curCat="doria", curTheme=0;
+
+function buildThemeRow(){
+  const row=document.getElementById('themeRow');
+  row.innerHTML='<span class="lbl">Design</span>'+THEMES.map((t,i)=>`<button class="btn ${i===curTheme?'on':''}" data-t="${i}">${i+1}. ${t.name}</button>`).join('');
+  row.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{curTheme=+b.dataset.t;buildThemeRow();render();});
+}
+
+function render(){
+  const d=DATA[curCat], t=THEMES[curTheme];
+  const lay={grid:'L-grid',list:'L-list',magazine:'L-magazine',bento:'L-bento',dark:'L-dark',poly:'L-poly',ticket:'L-ticket',edit:'L-edit',kraft:'L-kraft',round:'L-round'}[t.layout];
+  const vars=`--bg:${t.bg};--ink:${t.ink};--accent:${t.accent};--cover:${t.cover};--coverInk:${t.coverInk};--card:${t.card};--cardInk:${t.cardInk};--radius:${t.radius};--border:${t.border};--head:${t.head};--body:${t.body};--ls:${t.ls}`;
+  const isPoly=t.layout==='poly';
+  const cards=d.items.map(p=>`
+    <div class="it" ${t.layout==='dark'?'':''}>
+      <div class="sw" style="--c:${p.c}">${p.no}</div>
+      <div>
+        <h3>${p.name}</h3>
+        <div class="hi">${p.hi}</div>
+        <ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <div class="price">${p.price?'₹'+p.price:'Rate: Call karein'}${p.price?'<small>/ unit · GST extra</small>':''}</div>
+        <a class="cta" href="https://wa.me/919911503020?text=${encodeURIComponent('Namaste! '+p.no+' ke baare mein jaankari chahiye')}" target="_blank">WhatsApp Par Poochein →</a>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('out').innerHTML=`
+  <div class="cat ${lay}" style="${vars}">
+    <header class="cover">
+      <div class="brand">${d.title}</div>
+      <div class="tag">${d.sub}</div>
+      <div class="meta">${d.cover}</div>
+    </header>
+    <section class="sec">
+      <h2>${t.name} Style Collection</h2>
+      <p class="intro">${d.intro}</p>
+      <div class="items">${cards}</div>
+    </section>
+    <footer class="foot">
+      <div style="font-family:var(--head);font-size:24px">Supreme / Parampara / Silken — Aapka Bharosa</div>
+      <div class="c"><span>📞 +91 9911503020</span><span>✉ paramparathreads.wholesale@gmail.com</span></div>
+    </footer>
+  </div>`;
+}
+
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
+  curCat=b.dataset.cat;
+  document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+
+buildThemeRow();
+render();
+</script>
+</body>
+</html>

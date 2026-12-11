@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saree Wholesale Catalogue – Creative Styles (Print)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#4a4a4a;padding:20px 0;font-family:'DM Sans',sans-serif}
+  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  @media print{body{background:none;padding:0}.page{margin:0;box-shadow:none;page-break-after:always}}
+  .ph{background:var(--g);position:relative;overflow:hidden}
+  .ph::after{content:attr(data-n);position:absolute;right:3mm;bottom:2mm;font:700 9pt 'Space Grotesk';color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .tiny{font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- COVER ---------- */
+  .cover{background:#15151a;color:#f5efe3;padding:16mm}
+  .cover .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:120mm;position:absolute;left:0;right:0;top:0}
+  .cover .swatches div{background:var(--s)}
+  .cover .big{position:absolute;left:16mm;right:16mm;bottom:40mm}
+  .cover h1{font:900 96pt/0.85 'Bebas Neue';letter-spacing:.01em;color:#f5efe3}
+  .cover h1 span{color:#e8b04b}
+  .cover .meta{display:flex;justify-content:space-between;margin-top:8mm;border-top:1px solid #444;padding-top:4mm}
+  .cover .cnt{position:absolute;left:16mm;top:132mm;font:italic 600 20pt 'Cormorant Garamond';color:#e8b04b}
+
+  /* ---------- STYLE 0 : POLAROID WALL (warm paper) ---------- */
+  .s0{background:#efe9dc;color:#2a2622}
+  .s0 .card{position:absolute;left:24mm;top:30mm;width:150mm;background:#fff;padding:8mm 8mm 22mm;transform:rotate(-3deg);box-shadow:0 6mm 14mm rgba(0,0,0,.25)}
+  .s0 .card .ph{height:150mm}
+  .s0 .card .hand{font:700 26pt 'Caveat';color:#2a2622;position:absolute;left:12mm;bottom:6mm}
+  .s0 .tagp{position:absolute;right:16mm;bottom:18mm;background:#e4572e;color:#fff;padding:4mm 6mm;border-radius:2mm;transform:rotate(4deg);font:700 16pt 'Space Grotesk'}
+  .s0 .side{position:absolute;right:16mm;top:24mm;width:58mm;font-size:9pt;line-height:1.6}
+  .s0 .side h2{font:900 22pt 'Playfair Display';margin-bottom:3mm}
+
+  /* ---------- STYLE 1 : DIAGONAL SPLIT (bold) ---------- */
+  .s1{background:#fff;color:#111}
+  .s1 .slab{position:absolute;inset:0;background:var(--accent);clip-path:polygon(0 0,100% 0,62% 100%,0 100%)}
+  .s1 .pic{position:absolute;right:14mm;top:20mm;width:110mm;height:170mm;border-radius:0 0 0 0;box-shadow:-6mm 6mm 0 #111}
+  .s1 .vt{position:absolute;left:12mm;top:30mm;writing-mode:vertical-rl;transform:rotate(180deg);font:400 60pt 'Bebas Neue';color:#fff;letter-spacing:.05em}
+  .s1 .info{position:absolute;left:16mm;bottom:20mm;width:90mm}
+  .s1 .info h2{font:400 34pt 'Bebas Neue';line-height:1}
+  .s1 .price{font:400 40pt 'Bebas Neue';color:var(--accent);margin:3mm 0}
+  .s1 dl{display:grid;grid-template-columns:auto 1fr;gap:2mm 4mm;font-size:8.5pt}
+  .s1 dt{font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+
+  /* ---------- STYLE 2 : CIRCULAR SPOTLIGHT (night) ---------- */
+  .s2{background:radial-gradient(circle at 50% 35%,#2e2a52,#0c0b1a 70%);color:#f4f0ff}
+  .s2 .ring{position:absolute;left:50%;top:70mm;width:132mm;height:132mm;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:2mm solid #b9a6ff;box-shadow:0 0 0 6mm rgba(185,166,255,.15),0 0 0 12mm rgba(185,166,255,.06)}
+  .s2 .ring .ph{width:100%;height:100%}
+  .s2 .num{position:absolute;left:0;right:0;top:12mm;text-align:center;font:italic 700 13pt 'Cormorant Garamond';color:#b9a6ff;letter-spacing:.1em}
+  .s2 .name{position:absolute;left:14mm;right:14mm;top:150mm;text-align:center}
+  .s2 .name h2{font:700 28pt 'Playfair Display';line-height:1.1}
+  .s2 .name .p{font:700 20pt 'Space Grotesk';color:#ffd66b;margin-top:2mm}
+  .s2 .specs{position:absolute;left:14mm;right:14mm;bottom:20mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .s2 .specs div{border:1px solid rgba(185,166,255,.35);border-radius:99px;padding:2.5mm 4mm;font-size:8pt;text-align:center}
+  .s2 .specs b{display:block;color:#b9a6ff;font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- STYLE 3 : FILM STRIP (cinema) ---------- */
+  .s3{background:#0e0e0e;color:#f2f2f2}
+  .s3 .strip{position:absolute;top:0;bottom:0;width:22mm;background:#1c1c1c;background-image:repeating-linear-gradient(180deg,transparent 0 6mm,#0e0e0e 6mm 9mm)}
+  .s3 .strip.l{left:0}.s3 .strip.r{right:0}
+  .s3 .frames{position:absolute;left:30mm;right:30mm;top:16mm;bottom:16mm;display:grid;grid-template-rows:1.5fr 1fr 1fr;gap:4mm}
+  .s3 .frame{position:relative;display:flex;overflow:hidden;background:#000}
+  .s3 .frame .ph{flex:1}
+  .s3 .frame .cap{width:40mm;padding:3mm;display:flex;flex-direction:column;justify-content:center;font-size:8pt;gap:1mm}
+  .s3 .frame .cap h2{font:400 18pt 'Bebas Neue';color:#ffd66b;line-height:1}
+  .s3 .frame .cap .pr{font:700 12pt 'Space Grotesk'}
+  .s3 .frame .cap p{color:#bbb;line-height:1.4}
+
+  /* ---------- STYLE 4 : LOOKBOOK FOLD (teal editorial) ---------- */
+  .s4{background:#0f4c4a;color:#e8f4f2}
+  .s4 .tall{position:absolute;left:14mm;top:14mm;bottom:14mm;width:98mm;border-radius:48mm 48mm 0 0}
+  .s4 .tall .ph{width:100%;height:100%;border-radius:inherit}
+  .s4 .head{position:absolute;right:14mm;top:16mm;width:80mm}
+  .s4 .head .no{font:600 9pt 'Space Grotesk';letter-spacing:.2em;color:#9fe0d8}
+  .s4 .head h2{font:700 26pt/1.05 'Cormorant Garamond';margin-top:2mm}
+  .s4 .head .pr{font:700 26pt 'Space Grotesk';color:#ffd66b;margin-top:4mm}
+  .s4 .boxes{position:absolute;right:14mm;top:78mm;width:80mm;display:flex;flex-direction:column;gap:3mm}
+  .s4 .box{border-left:3px solid #ffd66b;background:rgba(255,255,255,.06);padding:3mm 4mm;font-size:8.5pt;line-height:1.5}
+  .s4 .box b{display:block;font-size:6.8pt;letter-spacing:.2em;color:#9fe0d8;text-transform:uppercase;margin-bottom:1mm}
+
+  /* ---------- STYLE 5 : SWATCH BOARD (pinned) ---------- */
+  .s5{background:#f7f7f2;color:#1d1d1d;background-image:radial-gradient(#d9d9cf 1px,transparent 1px);background-size:6mm 6mm}
+  .s5 .board{position:absolute;left:14mm;right:14mm;top:14mm;bottom:14mm;background:#fff;box-shadow:0 2mm 6mm rgba(0,0,0,.15);padding:8mm}
+  .s5 .pin{position:absolute;top:-3mm;left:50%;width:6mm;height:6mm;border-radius:50%;background:#e4572e;transform:translateX(-50%);box-shadow:0 1mm 2mm rgba(0,0,0,.4)}
+  .s5 .row{display:grid;grid-template-columns:1fr 1fr;gap:6mm;height:100%}
+  .s5 .ph{height:100%;border-radius:2mm}
+  .s5 .txt h2{font:900 26pt 'Space Grotesk';line-height:1}
+  .s5 .txt .pr{font:700 18pt 'Space Grotesk';color:#e4572e;margin:3mm 0}
+  .s5 .txt ul{list-style:none;font-size:8.5pt;line-height:1.8}
+  .s5 .txt ul li b{display:inline-block;width:20mm;color:#555;font-size:7.5pt;text-transform:uppercase;letter-spacing:.1em}
+  .s5 .sw{display:flex;gap:2mm;margin-top:6mm}
+  .s5 .sw i{width:9mm;height:9mm;border-radius:50%;border:1px solid #ccc;background:var(--c)}
+
+  /* ---------- SHARED TOP-LEFT TAG (all product pages) ---------- */
+  .pg-no{position:absolute;left:14mm;bottom:8mm;font:600 7pt 'Space Grotesk';letter-spacing:.2em;opacity:.7}
+
+  /* ---------- QR PAGE ---------- */
+  .qrp{background:#fff7ec;color:#2a2622;text-align:center;padding:24mm 18mm}
+  .qrp h2{font:900 58pt 'Bebas Neue';color:#2a2622;line-height:1}
+  .qrp .sub{margin-top:2mm;font-size:10pt;color:#6a5d52}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:14mm}
+  .qc{background:#fff;border:1.5px solid #2a2622;border-radius:6mm;padding:7mm 4mm;box-shadow:4mm 4mm 0 #e4572e}
+  .qb{width:44mm;height:44mm;margin:0 auto 4mm}
+  .qb img,.qb canvas{width:44mm!important;height:44mm!important}
+  .qc h3{font:700 12pt 'Space Grotesk'}
+  .qc small{font-size:7.5pt;color:#6a5d52;word-break:break-all}
+
+  /* ---------- ADDRESS PAGE (last) ---------- */
+  .addr{background:#15151a;color:#f5efe3;padding:22mm 20mm;display:flex;flex-direction:column;justify-content:space-between}
+  .addr h2{font:900 80pt/0.9 'Bebas Neue';color:#e8b04b}
+  .addr .grid{display:grid;grid-template-columns:1fr 1fr;gap:10mm 12mm;margin-top:14mm}
+  .addr .blk b{display:block;font:italic 600 13pt 'Cormorant Garamond';color:#e8b04b;margin-bottom:2mm}
+  .addr .blk p{font-size:10pt;line-height:1.7}
+  .addr .line{height:1px;background:#3a3a44;margin:12mm 0}
+  .addr .note{font:italic 600 18pt 'Cormorant Garamond';color:#f5efe3}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="swatches" id="swatches"></div>
+  <div class="cnt">Wholesale Catalogue · 31 Designs</div>
+  <div class="big">
+    <h1>SAREE<br><span>WEAVES</span><br>2026</h1>
+    <div class="meta"><span class="tiny">Powerloom · Direct Manufacturer</span><span class="tiny">Design #0001 – #0031</span></div>
+  </div>
+</section>
+
+<!-- PRODUCT PAGES (6 styles rotate) -->
+<div id="products"></div>
+
+<!-- SECOND LAST: QR CODES -->
+<section class="page qrp">
+  <div class="tiny" style="color:#e4572e">Jurein Rahein</div>
+  <h2>SCAN &amp; CONNECT</h2>
+  <p class="sub">Phone camera se scan karke seedha WhatsApp, email ya call karein</p>
+  <div class="qgrid">
+    <div class="qc"><div class="qb" id="qWA"></div><h3>WhatsApp</h3><small>wa.me/919911503020</small></div>
+    <div class="qc"><div class="qb" id="qMail"></div><h3>Email</h3><small>paramparathreads.wholesale@gmail.com</small></div>
+    <div class="qc"><div class="qb" id="qCall"></div><h3>Call Karein</h3><small>+91 9911503020</small></div>
+    <div class="qc"><div class="qb" id="qCat"></div><h3>Order Request</h3><small>WhatsApp par design number bhejein</small></div>
+  </div>
+</section>
+
+<!-- LAST: ADDRESS -->
+<section class="page addr">
+  <div>
+    <div class="tiny" style="color:#e8b04b">Sampark</div>
+    <h2>ORDER &amp;<br>DUKAAN</h2>
+  </div>
+  <div>
+    <div class="grid">
+      <div class="blk"><b>WhatsApp / Call</b><p>+91 9911503020<br>+91 9066804666</p></div>
+      <div class="blk"><b>Email</b><p>paramparathreads.wholesale@gmail.com</p></div>
+      <div class="blk"><b>GSTIN</b><p>07TXRPS8791D1Z4</p></div>
+      <div class="blk"><b>Udyam Reg. No.</b><p>UDYAM-DL-09-0050772</p></div>
+    </div>
+    <div class="line"></div>
+    <p class="note">Advance par order · Colours mix ho sakte hain · Sirf wholesale ke liye</p>
+    <p style="margin-top:6mm;font-size:9pt;color:#9a9aa6">Delivery 3–5 working days, payment confirm hone ke baad.</p>
+  </div>
+</section>
+
+<script>
+/* ---------- COVER SWATCHES ---------- */
+const SW = ["#1f5f73","#c7a37a","#8a2a4d","#3e5b3a","#e8b04b","#4a2a6b"];
+document.getElementById('swatches').innerHTML = SW.map(c=>`<div style="--s:${c}"></div>`).join('');
+
+/* ---------- PRODUCTS: [name, price, fabric, work, occasion, color] ---------- */
+const P = [
+["Art Silk Banarasi with Swarovski",1400,"Soft satin, poly-nylon","Goti zari jaal, Swarovski stone","Bridal, sangeet, gifting","#1f5f73"],
+["Satin Banarasi Jacquard – Antique Zari",1400,"Satin polyester","Antique zari buttas, kairi pallu","Mehendi, haldi, festival","#5f7d4b"],
+["Dola Silk – Meena Jaal",1365,"Dola silk, dola thread","Gold zari jaal, firoza meena","Sangeet, reception","#b8864a"],
+["Chandni Dola Silk – Silver Butta",1365,"Dola silk on polyester","Silver zari buttas","Engagement, day wedding","#c7a37a"],
+["Premium Satin Banarasi – Floral Jaal",1230,"5-ply satin","Pearl goti jaal, brocade pallu","Shaadi, reception","#2d4f4a"],
+["Pastel Banarasi – Brocade Pallu",1200,"Polyester, Karishma thread","Navy-gold aanchal","Day wedding, gifting","#4a2a6b"],
+["Art Silk Banarasi – Antique Butti",1200,"Polyester, Karishma thread","Antique gold buttis","Festival, wedding guest","#16302c"],
+["Satin Jacquard – Silver Border",1070,"5-ply soft satin","Silver zari aanchal","Festive, gifting","#9a6b3a"],
+["Kanak Tissue Silk – Zari-by-Zari",765,"Tissue silk, zari warp-weft","Self-tone buttas","Bridal, reception","#c7a37a"],
+["Linen Banana Silk – Zari Butta",720,"Linen mix, banana thread","Rose gold leaf buttas","Daily, office, brunch","#5f7d4b"],
+["Premium Black Satin – Silver Border",660,"Satin polyester","Plain black, silver zari","Cocktail, party","#1c1c1c"],
+["Mansi Cotton Silk – Leheriya Zari",660,"Cotton-silk blend","Golden leheriya waves","Office, haldi side events","#8a2a4d"],
+["Satin Jacquard – Zari Paisley",635,"Satin polyester","Antique zari kairi border","Wedding, festive evening","#4a2a6b"],
+["Cotton Banana Silk – Rose Gold",570,"Breathable cotton mix","Rose gold floral buttas","Daily, summer","#7a4f22"],
+["Cotton Kota Maheshwari – Zari Butta",570,"Cotton Kota, acrylic thread","Diamond zari buttas","Office, summer","#5d3a1a"],
+["Bright Softy Silk – Full Zari",540,"Softy Ventex silk","Copper-silver chakra buttas","Festival, family function","#3e5b3a"],
+["Kota Doria Patola",530,"Pure cotton Kota doria","Fern-leaf buttas, patola border","Daily, pooja","#8a6a3d"],
+["Kota Brocade – Contrast Border",500,"Brocade on light Kota","Maroon zari border","Office party, corporate","#a0575f"],
+["Art Silk Hazara Butti – Meenakari",570,"Fine polyester silk","Hazara buttis, meenakari border","Daily, pooja","#2b3f8f"],
+["Cotton Slub Kota – Rose Gold",480,"Cotton slub Kota","Rose gold border, tassels","Daily, casual","#c9a27a"],
+["Acrylic Silk Paithani – Embroidered",570,"Reliance acrylic yarn","Peacock buttas, Paithani border","Haldi-mehendi, festive","#8a2a4d"],
+["Softy Silk – Full Zari Butta",480,"Soft art silk, Karishma 110","Round gold buttas","Wedding, engagement","#2d4f4a"],
+["Brocade – Full Zari Chakra Butta",480,"Brocade polyester","Chakra buttas, blue border","Party, reception","#4a2a6b"],
+["Art Silk Butti – Antique Border",525,"Polyester, Karishma 150","Scattered zari buttis","Daily, office","#2b3f8f"],
+["Poly Silk – Peacock Embroidery",570,"Polyester silk","Peacock embroidery, red-gold border","Festive, traditional","#1c1c1c"],
+["Butter-Finish Satin – Heavy Pallu",1070,"5-ply satin, Karishma 200","Goti aanchal, green-gold border","Reception, evening","#8a2a4d"],
+["Kalyani Banarasi-Style Zari",720,"Banarasi-style art silk","Gold Mughal buttas, red border","Bridal, karwa chauth","#a84a2f"],
+["Satin Sambalpuri – Triple Butti",1080,"4-ply satin, Karishma 150","Triple-butti, temple border","Pooja, weddings","#a84a2f"],
+["Soft Satin – Dual-Tone Butta",1200,"5-ply satin, goti zari","Silver-gold buttas, green border","Wedding, festive evening","#4a2a6b"],
+["Rimjhim Cotton Silk Zari",820,"Cotton silk, art-silk zari","Kanjivaram border, rani pallu","Pooja, wedding guest","#8a2a4d"],
+["Cotton Silk Zari Saree",820,"Cotton silk, zari weave","Sona-rupa leaf buttas","Wedding, ceremonial","#3b2314"]
+];
+const TOTAL = P.length;
+const STYLES = ["s0","s1","s2","s3","s4","s5"];
+const pad = n => String(n).padStart(2,'0');
+
+function product(p,i){
+  const st = STYLES[i % STYLES.length];
+  const no = `#${String(i+1).padStart(4,'0')}`;
+  const g = `linear-gradient(135deg, ${p[5]}, #000 140%)`;
+  const ph = (extra='') => `<div class="ph" style="--g:${g};${extra}" data-n="${no}"></div>`;
+  const pg = `<div class="pg-no">${pad(i+1)} / ${TOTAL} · PARAMPARA THREADS</div>`;
+  let inner='';
+  if(st==='s0') inner = `
+    <div class="card">${ph()}<div class="hand">${p[0]}</div></div>
+    <div class="side"><div class="tiny" style="color:#e4572e">Design ${no}</div><h2>${p[0]}</h2><p>${p[3]}</p><p><b>Fabric:</b> ${p[2]}</p><p><b>Occasion:</b> ${p[4]}</p></div>
+    <div class="tagp">₹${p[1]}</div>`;
+  if(st==='s1') inner = `
+    <div class="slab" style="--accent:${p[5]}"></div>
+    <div class="vt">${no}</div>
+    <div class="pic ph" style="--g:${g}" data-n=""></div>
+    <div class="info" style="--accent:${p[5]}"><h2>${p[0]}</h2><div class="price">₹${p[1]}</div>
+      <dl><dt>Fabric</dt><dd>${p[2]}</dd><dt>Kaam</dt><dd>${p[3]}</dd><dt>Occasion</dt><dd>${p[4]}</dd></dl></div>`;
+  if(st==='s2') inner = `
+    <div class="num">— DESIGN ${no} —</div>
+    <div class="ring">${ph()}</div>
+    <div class="name"><h2>${p[0]}</h2><div class="p">₹${p[1]}</div></div>
+    <div class="specs"><div><b>Fabric</b>${p[2]}</div><div><b>Kaam</b>${p[3]}</div><div style="grid-column:span 2"><b>Occasion</b>${p[4]}</div></div>`;
+  if(st==='s3') inner = `
+    <div class="strip l"></div><div class="strip r"></div>
+    <div class="frames">
+      <div class="frame">${ph()}</div>
+      <div class="frame">${ph()}<div class="cap"><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div><p>${p[2]}</p></div></div>
+      <div class="frame" style="justify-content:space-between"><div class="cap" style="width:auto;flex:1"><p><b>${no}</b></p><p>${p[3]}</p><p>${p[4]}</p></div></div>
+    </div>`;
+  if(st==='s4') inner = `
+    <div class="tall">${ph()}</div>
+    <div class="head"><div class="no">${no} · PARAMPARA</div><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div></div>
+    <div class="boxes">
+      <div class="box"><b>Fabric</b>${p[2]}</div>
+      <div class="box"><b>Kaam</b>${p[3]}</div>
+      <div class="box"><b>Occasion</b>${p[4]}</div>
+    </div>`;
+  if(st==='s5') inner = `
+    <div class="board"><div class="pin"></div>
+      <div class="row">
+        ${ph()}
+        <div class="txt"><div class="tiny" style="color:#e4572e">${no}</div><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div>
+          <ul><li><b>Fabric</b>${p[2]}</li><li><b>Kaam</b>${p[3]}</li><li><b>Occasion</b>${p[4]}</li></ul>
+          <div class="sw"><i style="--c:${p[5]}"></i><i style="--c:#e8b04b"></i><i style="--c:#f5efe3"></i></div>
+        </div>
+      </div>
+    </div>`;
+  return `<section class="page ${st}">${inner}${pg}</section>`;
+}
+document.getElementById('products').innerHTML = P.map((p,i)=>product(p,i)).join('');
+
+/* ---------- QR CODES ---------- */
+function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#2a2622",colorLight:"#ffffff"});}catch(e){}}
+qr("qWA","https://wa.me/919911503020?text=Namaste%20Parampara%20Threads");
+qr("qMail","mailto:paramparathreads.wholesale@gmail.com");
+qr("qCall","tel:+919911503020");
+qr("qCat","https://wa.me/919911503020?text=Design%20number%20bhejna%20hai");
+</script>
+</body>
+</html>

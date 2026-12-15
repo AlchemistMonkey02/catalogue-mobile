@@ -20,8 +20,8 @@
   .masthead b{font-family:'DM Serif Display';font-size:22pt}
   .masthead span{font-size:8pt;letter-spacing:.2em;color:var(--mute);font-weight:600}
   .cover .main{display:grid;grid-template-columns:1.3fr 1fr;gap:6mm;min-height:0}
-  .cover .big{background:url('https://malaa.in/cdn/shop/files/malaa-shop-stock-wall.jpg?width=1000') center/cover;border-radius:2mm;position:relative}
-  .cover .big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(22,22,22,.85));border-radius:2mm}
+  .cover .big{background:linear-gradient(135deg,#6e1a35,#2a1219);border-radius:2mm;position:relative;overflow:hidden}
+  .cover .big span{position:absolute;left:4mm;bottom:4mm;color:#fff;font-size:8pt;letter-spacing:.15em}
   .cover .side{display:flex;flex-direction:column;justify-content:flex-end}
   .cover h1{font-family:'DM Serif Display',serif;font-size:44pt;line-height:.98}
   .cover h1 em{color:var(--red)}
@@ -37,18 +37,21 @@
   .stat b{font-family:'DM Serif Display';font-size:24pt;display:block}
   .stat span{font-size:8.5pt;color:var(--mute);letter-spacing:.05em}
 
-  /* CATALOGUE */
-  .cp{display:grid;grid-template-rows:auto auto 1fr auto;gap:5mm}
+  /* CATALOGUE PAGE */
+  .cp{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:5mm}
   .cp .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:3mm}
   .cp .top .no{font-size:8pt;letter-spacing:.2em;color:var(--red);font-weight:800}
   .cp h2{font-family:'DM Serif Display',serif;font-size:30pt;line-height:1}
   .cp .occ{font-size:9pt;color:var(--mute);text-align:right}
-  .mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;min-height:0}
-  .mosaic .m{background:var(--c) center/cover;border-radius:2mm;position:relative;overflow:hidden}
-  .mosaic .m:first-child{grid-row:span 2;background-image:var(--img);background-size:cover}
-  .mosaic .m span{position:absolute;left:2mm;bottom:2mm;background:var(--paper);font-size:7pt;font-weight:600;padding:.8mm 2mm;border-radius:2px}
   .tags{display:flex;gap:2mm;flex-wrap:wrap}
   .tags span{border:1px solid var(--ink);font-size:7.5pt;padding:1mm 3mm;border-radius:99px}
+  .mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;min-height:0}
+  .m{border-radius:2mm;position:relative;overflow:hidden;background-color:var(--c);background-size:cover;background-position:center}
+  .m.cover-cell{grid-row:span 2}
+  .m span{position:absolute;left:2mm;bottom:2mm;background:var(--paper);font-size:7pt;font-weight:600;padding:.8mm 2mm;border-radius:2px}
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;border-top:2px solid var(--ink);padding-top:3mm}
+  .specs div{font-size:9pt}
+  .specs b{display:block;font-size:7pt;letter-spacing:.15em;color:var(--red);text-transform:uppercase;margin-bottom:1mm}
   .cp .rate{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);padding:4mm 5mm;font-size:9pt;border-radius:2mm}
   .cp .rate b{color:#ffb4a9}
   .cp .ft{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
@@ -67,7 +70,7 @@
 <section class="page cover">
   <div class="masthead"><b>Malaa</b><span>SAREE WHOLESALE · SURAT · 1998</span></div>
   <div class="main">
-    <div class="big"></div>
+    <div class="big"><span>MALAA · SURAT</span></div>
     <div class="side">
       <h1>Har hafte <em>nayi</em> variety, seedha manufacturer se</h1>
       <p>Apne designs, ₹200 se ₹2,000 tak. Dukaan wale aur resellers ke liye taiyaar catalogues.</p>
@@ -108,27 +111,49 @@
 </section>
 
 <script>
+/* ---------- PRODUCTS ----------
+   Edit size, material, finish and use for each product.
+   img: photo file name on malaa.in (optional). c: fallback colour. */
 const CATS = [
- {name:"Govinda Brasso V2", occ:"Party · Shaadi · Tyohaar", tags:["Brasso","Siroski"], img:"govinda-brasso-v2-1.jpg", c:"#6e1a35"},
- {name:"Avishkar", occ:"Party · Tyohaar", tags:["Satin","Siroski"], img:"avishkar-1.jpg", c:"#8a4b2a"},
- {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", tags:["Georgette","Wave Print"], img:"mumal-cover.jpg", c:"#2f5a6b"},
- {name:"Dhadkan", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Foil Print"], img:"dhadkan-7.jpg", c:"#7a2b48"},
- {name:"Garba 03", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Digital Print"], img:"garba-03-2.jpg", c:"#3d4f2a"},
- {name:"Garba 05", occ:"Daily · Party · Tyohaar", tags:["Digital Print"], img:"garba-05-2.jpg", c:"#4b2f6b"},
- {name:"Rangnath", occ:"Daily · Party · Gifting", tags:["Leheriya","Lace Border"], img:"rangnath-cover.jpg", c:"#8c3a2e"},
- {name:"Govinda Brasso V4", occ:"Party · Shaadi · Gifting", tags:["Brasso","Floral Jaal"], img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22"}
+ {name:"Govinda Brasso V2", occ:"Party · Shaadi · Tyohaar", tags:["Brasso","Siroski"], img:"govinda-brasso-v2-1.jpg", c:"#6e1a35",
+  size:"5.5 m x 1.2 m", material:"Dull moss brasso", finish:"Foil lace, siroski work", use:"Party · Shaadi · Tyohaar"},
+ {name:"Avishkar", occ:"Party · Tyohaar", tags:["Satin","Siroski"], img:"avishkar-1.jpg", c:"#8a4b2a",
+  size:"5.5 m x 1.2 m", material:"Frendy satin", finish:"Siroski work", use:"Party · Tyohaar"},
+ {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", tags:["Georgette","Wave Print"], img:"mumal-cover.jpg", c:"#2f5a6b",
+  size:"5.5 m x 1.2 m", material:"Georgette", finish:"Wave print, printed border", use:"Daily · Party · Tyohaar · Gifting"},
+ {name:"Dhadkan", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Foil Print"], img:"dhadkan-7.jpg", c:"#7a2b48",
+  size:"5.5 m x 1.2 m", material:"Georgette", finish:"Foil print", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 03", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Digital Print"], img:"garba-03-2.jpg", c:"#3d4f2a",
+  size:"5.5 m x 1.2 m", material:"Georgette", finish:"Garba digital print, printed border", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 05", occ:"Daily · Party · Tyohaar", tags:["Digital Print"], img:"garba-05-2.jpg", c:"#4b2f6b",
+  size:"5.5 m x 1.2 m", material:"Georgette", finish:"Digital print", use:"Daily · Party · Tyohaar"},
+ {name:"Rangnath", occ:"Daily · Party · Gifting", tags:["Leheriya","Lace Border"], img:"rangnath-cover.jpg", c:"#8c3a2e",
+  size:"5.5 m x 1.2 m", material:"Georgette", finish:"Leheriya aur stripe print, lace border", use:"Daily · Party · Gifting"},
+ {name:"Govinda Brasso V4", occ:"Party · Shaadi · Gifting", tags:["Brasso","Floral Jaal"], img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22",
+  size:"5.5 m x 1.2 m", material:"Brasso", finish:"Brasso floral jaal, lace border", use:"Party · Shaadi · Gifting"}
 ];
-document.getElementById('pages').innerHTML = CATS.map((c,i)=>`
+
+const host = document.getElementById('pages');
+host.innerHTML = CATS.map((c,i)=>{
+  const img = `https://malaa.in/cdn/shop/files/${c.img}?width=1000`;
+  return `
 <section class="page cp">
   <div class="top"><div><div class="no">CATALOGUE ${String(i+1).padStart(2,'0')} · 6 SAREES</div><h2>${c.name}</h2></div><div class="occ">${c.occ}</div></div>
   <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>
   <div class="mosaic">
-    <div class="m" style="--img:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000');background-image:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000')"><span>Cover saree</span></div>
-    ${[2,3,4,5,6].map(n=>`<div class="m" style="--c:${c.c};background-color:${c.c}"><span>Saree ${n}</span></div>`).join('')}
+    <div class="m cover-cell" style="--c:${c.c};background-image:url('${img}')"><span>Cover saree</span></div>
+    ${[2,3,4,5,6].map(n=>`<div class="m" style="--c:${c.c}"><span>Saree ${n}</span></div>`).join('')}
+  </div>
+  <div class="specs">
+    <div><b>Size</b>${c.size}</div>
+    <div><b>Material</b>${c.material}</div>
+    <div><b>Finish</b>${c.finish}</div>
+    <div><b>Use</b>${c.use}</div>
   </div>
   <div class="rate"><span>Rate ke liye <b>WhatsApp</b> karein</span><span>+91 83204 01865</span></div>
   <div class="ft"><span>Malaa Sarees · Surat</span><span>${i+4}</span></div>
-</section>`).join('');
+</section>`;
+}).join('');
 </script>
 </body>
 </html>

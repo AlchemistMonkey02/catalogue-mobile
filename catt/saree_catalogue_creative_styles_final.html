@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saree Wholesale Catalogue – Creative Styles (Print)</title>
+<title>Saree Wholesale Catalogue – Creative Styles Final (Print)</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -28,12 +28,12 @@
 
   /* ---------- STYLE 0 : POLAROID WALL (warm paper) ---------- */
   .s0{background:#efe9dc;color:#2a2622}
-  .s0 .card{position:absolute;left:24mm;top:30mm;width:150mm;background:#fff;padding:8mm 8mm 22mm;transform:rotate(-3deg);box-shadow:0 6mm 14mm rgba(0,0,0,.25)}
-  .s0 .card .ph{height:150mm}
-  .s0 .card .hand{font:700 26pt 'Caveat';color:#2a2622;position:absolute;left:12mm;bottom:6mm}
+  .s0 .card{position:absolute;left:10mm;top:30mm;width:110mm;background:#fff;padding:8mm 8mm 22mm;transform:rotate(-3deg);box-shadow:0 6mm 14mm rgba(0,0,0,.25)}
+  .s0 .card .ph{height:112mm}
+  .s0 .card .hand{font:700 17pt/1.1 'Caveat';color:#2a2622;position:absolute;left:10mm;right:10mm;bottom:5mm}
   .s0 .tagp{position:absolute;right:16mm;bottom:18mm;background:#e4572e;color:#fff;padding:4mm 6mm;border-radius:2mm;transform:rotate(4deg);font:700 16pt 'Space Grotesk'}
-  .s0 .side{position:absolute;right:16mm;top:24mm;width:58mm;font-size:9pt;line-height:1.6}
-  .s0 .side h2{font:900 22pt 'Playfair Display';margin-bottom:3mm}
+  .s0 .side{position:absolute;right:10mm;top:24mm;width:66mm;font-size:8.5pt;line-height:1.5}
+  .s0 .side h2{font:900 19pt 'Playfair Display';margin-bottom:3mm}
 
   /* ---------- STYLE 1 : DIAGONAL SPLIT (bold) ---------- */
   .s1{background:#fff;color:#111}
@@ -218,40 +218,41 @@ function product(p,i){
   let inner='';
   if(st==='s0') inner = `
     <div class="card">${ph()}<div class="hand">${p[0]}</div></div>
-    <div class="side"><div class="tiny" style="color:#e4572e">Design ${no}</div><h2>${p[0]}</h2><p>${p[3]}</p><p><b>Fabric:</b> ${p[2]}</p><p><b>Occasion:</b> ${p[4]}</p></div>
+    <div class="side"><div class="tiny" style="color:#e4572e">Design ${no}</div><h2>${p[0]}</h2><p><b>Size:</b> 5.5 m x 1.2 m</p><p><b>Material:</b> ${p[2]}</p><p><b>Finish:</b> ${p[3]}</p><p><b>Use:</b> ${p[4]}</p></div>
     <div class="tagp">₹${p[1]}</div>`;
   if(st==='s1') inner = `
     <div class="slab" style="--accent:${p[5]}"></div>
     <div class="vt">${no}</div>
     <div class="pic ph" style="--g:${g}" data-n=""></div>
     <div class="info" style="--accent:${p[5]}"><h2>${p[0]}</h2><div class="price">₹${p[1]}</div>
-      <dl><dt>Fabric</dt><dd>${p[2]}</dd><dt>Kaam</dt><dd>${p[3]}</dd><dt>Occasion</dt><dd>${p[4]}</dd></dl></div>`;
+      <dl><dt>Size</dt><dd>5.5 m x 1.2 m</dd><dt>Material</dt><dd>${p[2]}</dd><dt>Finish</dt><dd>${p[3]}</dd><dt>Use</dt><dd>${p[4]}</dd></dl></div>`;
   if(st==='s2') inner = `
     <div class="num">— DESIGN ${no} —</div>
     <div class="ring">${ph()}</div>
     <div class="name"><h2>${p[0]}</h2><div class="p">₹${p[1]}</div></div>
-    <div class="specs"><div><b>Fabric</b>${p[2]}</div><div><b>Kaam</b>${p[3]}</div><div style="grid-column:span 2"><b>Occasion</b>${p[4]}</div></div>`;
+    <div class="specs"><div><b>Size</b>5.5 m x 1.2 m</div><div><b>Material</b>${p[2]}</div><div><b>Finish</b>${p[3]}</div><div><b>Use</b>${p[4]}</div></div>`;
   if(st==='s3') inner = `
     <div class="strip l"></div><div class="strip r"></div>
     <div class="frames">
       <div class="frame">${ph()}</div>
-      <div class="frame">${ph()}<div class="cap"><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div><p>${p[2]}</p></div></div>
-      <div class="frame" style="justify-content:space-between"><div class="cap" style="width:auto;flex:1"><p><b>${no}</b></p><p>${p[3]}</p><p>${p[4]}</p></div></div>
+      <div class="frame">${ph()}<div class="cap"><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div><p><b>Material:</b> ${p[2]}</p></div></div>
+      <div class="frame" style="justify-content:space-between"><div class="cap" style="width:auto;flex:1"><p><b>${no}</b></p><p><b>Size:</b> 5.5 m x 1.2 m</p><p><b>Finish:</b> ${p[3]}</p><p><b>Use:</b> ${p[4]}</p></div></div>
     </div>`;
   if(st==='s4') inner = `
     <div class="tall">${ph()}</div>
     <div class="head"><div class="no">${no} · PARAMPARA</div><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div></div>
     <div class="boxes">
-      <div class="box"><b>Fabric</b>${p[2]}</div>
-      <div class="box"><b>Kaam</b>${p[3]}</div>
-      <div class="box"><b>Occasion</b>${p[4]}</div>
+      <div class="box"><b>Size</b>5.5 m x 1.2 m</div>
+      <div class="box"><b>Material</b>${p[2]}</div>
+      <div class="box"><b>Finish</b>${p[3]}</div>
+      <div class="box"><b>Use</b>${p[4]}</div>
     </div>`;
   if(st==='s5') inner = `
     <div class="board"><div class="pin"></div>
       <div class="row">
         ${ph()}
         <div class="txt"><div class="tiny" style="color:#e4572e">${no}</div><h2>${p[0]}</h2><div class="pr">₹${p[1]}</div>
-          <ul><li><b>Fabric</b>${p[2]}</li><li><b>Kaam</b>${p[3]}</li><li><b>Occasion</b>${p[4]}</li></ul>
+          <ul><li><b>Size</b>5.5 m x 1.2 m</li><li><b>Material</b>${p[2]}</li><li><b>Finish</b>${p[3]}</li><li><b>Use</b>${p[4]}</li></ul>
           <div class="sw"><i style="--c:${p[5]}"></i><i style="--c:#e8b04b"></i><i style="--c:#f5efe3"></i></div>
         </div>
       </div>

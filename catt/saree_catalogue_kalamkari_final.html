@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>साड़ी होलसेल कैटलॉग · Kalamkari Scroll</title>
+<title>साड़ी होलसेल कैटलॉग · Kalamkari Scroll (Final)</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -35,7 +35,7 @@
   .prod .rod{position:absolute;top:10mm;left:14mm;right:14mm;height:3.5mm;border-radius:2mm;background:linear-gradient(#8a5a2b,#5a3416)}
   .prod .hdr{margin-top:8mm;width:100%;display:flex;justify-content:space-between;font:700 8.5pt 'Poppins';letter-spacing:.14em;color:var(--indigo)}
   .prod .card{margin-top:4mm;width:150mm;background:#fffaf0;border:2.5mm solid var(--rust);box-shadow:0 3mm 7mm rgba(60,30,10,.25);padding:4mm;position:relative}
-  .prod .pic{height:150mm;background:var(--c);position:relative;overflow:hidden;border:1px solid var(--gold)}
+  .prod .pic{height:130mm;background:var(--c);position:relative;overflow:hidden;border:1px solid var(--gold)}
   .prod .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.2),transparent 65%)}
   .prod .pic .tag{position:absolute;left:50%;top:4mm;transform:translateX(-50%);background:var(--paper);color:var(--indigo);font:700 8pt 'Poppins';letter-spacing:.14em;padding:1mm 4mm;z-index:2;border:1px solid var(--gold)}
   .prod .title{margin-top:5mm;text-align:center}
@@ -44,6 +44,7 @@
   .prod .pr{margin-top:3mm;font:800 15pt 'Poppins';color:var(--leaf)}
   .prod .pr small{font:400 8pt 'Noto Sans Devanagari';color:var(--ink);margin-left:2mm}
   .prod .info{margin-top:5mm;width:150mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .prod .info .box{padding:2.5mm 3mm}
   .prod .box{border:1px solid var(--gold);background:rgba(255,250,240,.7);padding:3mm 3.5mm;text-align:center}
   .prod .box b{display:block;font:700 7pt 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
   .prod .box .h{font:600 9.5pt 'Noto Sans Devanagari';margin-top:1mm}
@@ -158,6 +159,7 @@ const P = [
 ["Rimjhim Cotton Silk","रिमझिम कॉटन सिल्क",820,"Cotton silk","कॉटन सिल्क","Kanjivaram border","कांजीवरम बॉर्डर","#8a2a4d"],
 ["Cotton Silk Zari","कॉटन सिल्क ज़री",820,"Cotton silk","कॉटन सिल्क","Sona-rupa leaf buttas","सोना-रूपा पत्ती बूटे","#3b2314"]
 ];
+const USE = ["Bridal trousseau, reception, sangeet, premium gifting", "Mehendi aur haldi, festival, wedding season", "Sangeet, reception, festive season, party wear", "Engagement, day wedding, sangeet, festive wear", "Shaadi, reception, engagement, festive shaam", "Day wedding, engagement, festive gifting", "Tyohaar, wedding guest wear, evening functions", "Festive wear, day functions, gifting", "Bridal, wedding, reception, engagement, premium gifting", "Daily wear, office, brunch, summer functions", "Cocktail, reception, party, premium gifting", "Office, daily elegant wear, haldi-mehendi side events", "Shaadi, reception, festive evenings", "Daily wear, office, summer festivities, casual gifting", "Office, daily wear, summer functions", "Festival, family function, wedding guest wear", "Daily wear, office, summer functions, pooja", "Office party, festive day events, corporate gifting", "Daily wear, office, pooja, chhote family functions", "Daily wear, office, summer casuals, simple gifting", "Festive daily wear, haldi-mehendi, traditional gatherings", "Shaadi, reception, engagement functions, festive gifting", "Party, reception, festive shaam", "Daily wear, office, casual functions", "Festive wear, family functions, traditional ceremonies, gifting", "Receptions, parties, evening events, gifting", "Shaadi aur bridal trousseau, karwa chauth, anniversaries", "Pooja, festivals, shaadi, traditional ceremonies", "Shaadi, reception, festive evenings", "Pooja, festive season, wedding guest wear, gifting sets", "Shaadi, reception, festive aur ceremonial wear"];
 const TOTAL = P.length;
 const pad = n => String(n).padStart(4,'0');
 
@@ -175,8 +177,10 @@ document.getElementById('products').innerHTML = P.map((p,i)=>`
     <div class="pr">₹ ${p[2]}<small>प्रति पीस · GST अलग</small></div>
   </div>
   <div class="info">
-    <div class="box"><b>Fabric</b><div class="h">${p[4]}</div><div class="e">${p[3]}</div></div>
-    <div class="box"><b>Kaam · Work</b><div class="h">${p[6]}</div><div class="e">${p[5]}</div></div>
+    <div class="box"><b>Size</b><div class="h">5.5 m x 1.2 m</div><div class="e">Standard</div></div>
+    <div class="box"><b>Material</b><div class="h">${p[4]}</div><div class="e">${p[3]}</div></div>
+    <div class="box"><b>Finish</b><div class="h">${p[6]}</div><div class="e">${p[5]}</div></div>
+    <div class="box"><b>Use</b><div class="h">${USE[i]}</div></div>
   </div>
   <div class="pg"><span>PARAMPARA THREADS · परंपरा थ्रेड्स</span><span>${i+3}</span></div>
 </section>`).join('');

@@ -3,101 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>साड़ी होलसेल कैटलॉग · Saree Wholesale Catalogue</title>
+<title>साड़ी होलसेल कैटलॉग · Mehfil Night (Final)</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   @page{size:A4;margin:0}
   *{box-sizing:border-box;margin:0;padding:0}
-  :root{--ivory:#fbf6ec;--saf:#e9832a;--mar:#7b1e3a;--teal:#0e6b66;--ink:#2b1d17;--gold:#c9963a}
-  body{background:#5b5249;padding:20px 0;font-family:'Poppins','Noto Sans Devanagari',sans-serif;color:var(--ink)}
-  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;background:var(--ivory);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  :root{--ind:#14123a;--ind2:#22205a;--gold:#e7c173;--rose:#e0607e;--cream:#f8f1e4;--ink:#16142e}
+  body{background:#333;padding:20px 0;font-family:'Poppins','Noto Sans Devanagari',sans-serif}
+  .page{width:210mm;height:297mm;margin:0 auto 20px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.45)}
   @media print{body{background:none;padding:0}.page{margin:0;box-shadow:none;page-break-after:always}}
-  .hi{font-family:'Noto Sans Devanagari',sans-serif}
-  .en{font-family:'Poppins',sans-serif}
-  .serif{font-family:'Playfair Display',serif}
-  .dev{font-family:'Noto Sans Devanagari',sans-serif}
 
-  /* rangoli border ring used on cover and closing */
-  .rang{position:absolute;inset:8mm;border:2px solid var(--saf);border-radius:6mm;pointer-events:none}
-  .rang::after{content:"";position:absolute;inset:2.5mm;border:1px dashed var(--gold);border-radius:4mm}
-  .dots{position:absolute;left:0;right:0;height:6mm;background-image:radial-gradient(circle,var(--saf) 1.4mm,transparent 1.6mm);background-size:10mm 6mm;background-repeat:repeat-x}
+  /* starry background */
+  .stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(231,193,115,.55) .35mm,transparent .5mm),radial-gradient(circle,rgba(255,255,255,.35) .25mm,transparent .4mm);background-size:14mm 11mm,9mm 7mm;background-position:0 0,4mm 3mm;pointer-events:none}
 
   /* COVER */
-  .cover{background:var(--mar);color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .cover .rang{border-color:var(--gold)}
-  .cover .circle{width:118mm;height:118mm;border-radius:50%;background:radial-gradient(circle,#f5c77a 0%,var(--saf) 45%,var(--mar) 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5mm rgba(233,131,42,.2)}
-  .cover .circle span{font:900 60pt 'Noto Sans Devanagari';color:#fff8ea;text-shadow:0 2mm 6mm rgba(0,0,0,.25)}
-  .cover h1{font:900 46pt 'Noto Sans Devanagari';margin-top:12mm;line-height:1.1}
-  .cover h1 small{display:block;font:700 20pt 'Playfair Display';font-style:italic;color:#f5c77a;margin-top:3mm}
-  .cover .sub{font:600 11pt 'Poppins';letter-spacing:.14em;margin-top:6mm;text-transform:uppercase;color:#f5d9b0}
-  .cover .sub2{font:400 10pt 'Noto Sans Devanagari';margin-top:3mm;color:#f5d9b0}
-  .cover .foot{position:absolute;bottom:20mm;left:0;right:0;font:600 8.5pt 'Poppins';letter-spacing:.2em;color:#f5c77a}
+  .cover{background:radial-gradient(ellipse at 50% 30%,var(--ind2),var(--ind) 70%);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20mm}
+  .cover .arch{width:124mm;height:150mm;border:2px solid var(--gold);border-radius:62mm 62mm 0 0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.03)}
+  .cover .arch::before{content:"";position:absolute;inset:3mm;border:1px solid rgba(231,193,115,.5);border-radius:59mm 59mm 0 0}
+  .cover .sun{width:46mm;height:46mm;border-radius:50%;background:radial-gradient(circle,#ffe3a0,var(--rose) 80%);display:flex;align-items:center;justify-content:center;font:900 22pt 'Noto Sans Devanagari';color:var(--ind);box-shadow:0 0 16mm rgba(224,96,126,.5)}
+  .cover h1{font:900 42pt 'Noto Sans Devanagari';margin-top:12mm;line-height:1.1;color:var(--gold)}
+  .cover h1 small{display:block;font:italic 700 18pt 'Playfair Display';color:var(--cream);margin-top:3mm}
+  .cover .meta{margin-top:10mm;font:600 9pt 'Poppins';letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .cover .lo{font:400 10pt 'Noto Sans Devanagari';margin-top:4mm;opacity:.85}
 
   /* PRODUCT */
-  .prod{padding:14mm 16mm}
-  .prod .top{display:flex;justify-content:space-between;align-items:flex-start}
-  .prod .no{font:700 9pt 'Poppins';color:#fff;background:var(--saf);padding:1.5mm 4mm;border-radius:99px;letter-spacing:.08em}
-  .prod .idx{font:600 8pt 'Poppins';color:#7a6a5e;text-align:right}
-  .prod .frame{margin-top:6mm;height:118mm;border-radius:60mm 60mm 6mm 6mm;position:relative;overflow:hidden;background:var(--c);border:3px solid var(--gold);box-shadow:0 4mm 10mm rgba(43,29,23,.25)}
-  .prod .frame::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.15),transparent 60%)}
-  .prod .frame .lab{position:absolute;left:0;right:0;bottom:6mm;text-align:center;z-index:2;color:#fff;font:700 9pt 'Poppins';letter-spacing:.1em}
-  .prod .names{margin-top:6mm;text-align:center}
-  .prod .names .hi-name{font:800 22pt 'Noto Sans Devanagari';color:var(--mar);line-height:1.2}
-  .prod .names .en-name{font:italic 700 13pt 'Playfair Display';color:var(--ink);margin-top:2mm}
-  .prod .price{display:inline-block;margin-top:4mm;background:var(--teal);color:#fff;font:800 16pt 'Poppins';padding:2mm 7mm;border-radius:99px}
-  .prod .price small{font:400 8pt 'Noto Sans Devanagari';margin-left:2mm;opacity:.9}
-  .prod .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:7mm}
-  .prod .cell{background:#fff;border-radius:3mm;padding:3mm;text-align:center;border-top:3px solid var(--saf)}
-  .prod .cell b{display:block;font:700 7pt 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-  .prod .cell .h{font:600 9pt 'Noto Sans Devanagari';margin-top:1mm;color:var(--ink)}
-  .prod .cell .e{font:400 7.5pt 'Poppins';color:#6a5d52;margin-top:.5mm}
-  .prod .pg{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:600 7pt 'Poppins';color:#8a7a6e;letter-spacing:.1em}
+  .prod{padding:14mm 16mm;color:var(--cream);background:linear-gradient(180deg,var(--ind2),var(--ind))}
+  .prod .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(231,193,115,.4);padding-bottom:3mm}
+  .prod .no{font:700 10pt 'Poppins';letter-spacing:.2em;color:var(--gold)}
+  .prod .idx{font:600 8pt 'Poppins';opacity:.7}
+  .prod .stage{margin:8mm auto 0;width:128mm;height:124mm;position:relative}
+  .prod .sun2{position:absolute;inset:-5mm;border-radius:50%;background:conic-gradient(from 0deg,rgba(231,193,115,.25),transparent 20%,rgba(224,96,126,.25) 40%,transparent 60%,rgba(231,193,115,.25) 80%,transparent)}
+  .prod .pic{position:absolute;left:8mm;right:8mm;top:4mm;bottom:4mm;border-radius:62mm 62mm 4mm 4mm;background:var(--c);border:2px solid var(--gold);overflow:hidden}
+  .prod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,18,58,.7))}
+  .prod .pic .lab{position:absolute;bottom:5mm;left:0;right:0;text-align:center;z-index:2;font:700 9pt 'Poppins';letter-spacing:.14em}
+  .prod .names{text-align:center;margin-top:6mm}
+  .prod .hi-name{font:800 22pt 'Noto Sans Devanagari';color:var(--gold);line-height:1.2}
+  .prod .en-name{font:italic 700 13pt 'Playfair Display';margin-top:2mm}
+  .prod .price{display:inline-block;margin-top:4mm;border:1.5px solid var(--rose);color:var(--cream);border-radius:99px;padding:2mm 8mm;font:800 16pt 'Poppins'}
+  .prod .price small{font:400 8pt 'Noto Sans Devanagari';margin-left:2mm;color:var(--gold)}
+  .prod .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:7mm}
+  .prod .cell{background:rgba(255,255,255,.06);border:1px solid rgba(231,193,115,.35);border-radius:4mm;padding:3.5mm;text-align:center}
+  .prod .cell b{display:block;font:700 7pt 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+  .prod .cell .h{font:600 8pt 'Noto Sans Devanagari';margin-top:1.5mm}
+  .prod .cell .e{font:400 7.5pt 'Poppins';opacity:.75;margin-top:.5mm}
+  .prod .pg{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:600 7pt 'Poppins';letter-spacing:.12em;opacity:.6}
 
-  /* QR PAGE (second-last) */
-  .qrp{background:var(--teal);color:#fff;text-align:center;padding:26mm 20mm}
-  .qrp .rang{border-color:var(--saf)}
-  .qrp h2{font:900 30pt 'Noto Sans Devanagari';margin-top:4mm}
-  .qrp .en{font:italic 700 15pt 'Playfair Display';color:#f5c77a;margin-top:2mm}
+  /* QR (second-last) */
+  .qrp{background:var(--cream);color:var(--ink);text-align:center;padding:26mm 20mm}
+  .qrp h2{font:900 30pt 'Noto Sans Devanagari';color:var(--ind)}
+  .qrp .en{font:italic 700 15pt 'Playfair Display';color:var(--rose);margin-top:2mm}
   .qrp .qg{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:14mm}
-  .qrp .qc{background:var(--ivory);color:var(--ink);border-radius:6mm;padding:7mm 4mm}
+  .qrp .qc{background:#fff;border:1.5px solid var(--gold);border-radius:50mm 50mm 5mm 5mm;padding:9mm 4mm 6mm}
   .qrp .qb{width:44mm;height:44mm;margin:0 auto 4mm}
   .qrp .qb img,.qrp .qb canvas{width:44mm!important;height:44mm!important}
-  .qrp .qc h3{font:800 12pt 'Noto Sans Devanagari';color:var(--mar)}
-  .qrp .qc small{font:400 7.5pt 'Poppins';color:#6a5d52;word-break:break-all;display:block;margin-top:1mm}
+  .qrp .qc h3{font:800 12pt 'Noto Sans Devanagari';color:var(--ind)}
+  .qrp .qc small{font:400 7.5pt 'Poppins';color:#5a5878;word-break:break-all;display:block;margin-top:1mm}
 
   /* ADDRESS (last) */
-  .addr{background:var(--ivory);padding:22mm 20mm;display:flex;flex-direction:column}
-  .addr .band{background:var(--mar);color:#fff;border-radius:6mm;padding:10mm 10mm 8mm;text-align:center}
-  .addr .band h2{font:900 26pt 'Noto Sans Devanagari'}
-  .addr .band .en{font:italic 700 13pt 'Playfair Display';color:#f5c77a;margin-top:2mm}
-  .addr .list{margin-top:10mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-  .addr .it{background:#fff;border-left:4px solid var(--saf);border-radius:3mm;padding:4mm 5mm}
-  .addr .it b{display:block;font:700 7.5pt 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-  .addr .it .h{font:600 10pt 'Noto Sans Devanagari';margin-top:1.5mm}
-  .addr .it .e{font:400 9pt 'Poppins';margin-top:1mm;color:var(--ink)}
-  .addr .note{margin-top:auto;text-align:center;font:600 11pt 'Noto Sans Devanagari';color:var(--mar)}
-  .addr .note small{display:block;font:italic 600 11pt 'Playfair Display';color:var(--teal);margin-top:2mm}
+  .addr{background:var(--ind);color:var(--cream);padding:22mm 20mm;display:flex;flex-direction:column}
+  .addr h2{font:900 26pt 'Noto Sans Devanagari';color:var(--gold);text-align:center}
+  .addr .en{font:italic 700 13pt 'Playfair Display';color:var(--rose);text-align:center;margin-top:2mm}
+  .addr .list{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .addr .it{border:1px solid rgba(231,193,115,.4);border-radius:4mm;padding:5mm}
+  .addr .it b{display:block;font:700 7.5pt 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+  .addr .it .h{font:600 10pt 'Noto Sans Devanagari';margin-top:2mm;color:var(--gold)}
+  .addr .it .e{font:400 9pt 'Poppins';margin-top:1mm}
+  .addr .note{margin-top:auto;text-align:center;font:600 11pt 'Noto Sans Devanagari'}
+  .addr .note small{display:block;font:italic 600 11pt 'Playfair Display';color:var(--gold);margin-top:2mm}
 </style>
 </head>
 <body>
 
-<!-- 1. COVER -->
+<!-- COVER -->
 <section class="page cover">
-  <div class="rang"></div>
-  <div class="circle"><span>साड़ी</span></div>
-  <h1>परंपरा की बुनाई <small>Weaves of Tradition</small></h1>
-  <p class="sub">Saree Wholesale Catalogue · 31 Designs</p>
-  <p class="sub2">डिज़ाइन #0001 – #0031 · सीधे निर्माता से</p>
-  <div class="foot">POWERLOOM · DIRECT MANUFACTURER · 2026</div>
+  <div class="stars"></div>
+  <div class="arch">
+    <div class="sun">मेहफ़िल</div>
+    <h1>रंगों की महफ़िल <small>A Night of Weaves</small></h1>
+    <div class="meta">Saree Wholesale · 31 Designs</div>
+    <div class="lo">डिज़ाइन #0001 – #0031 · सीधे निर्माता से</div>
+  </div>
 </section>
 
-<!-- PRODUCT PAGES -->
+<!-- PRODUCTS -->
 <div id="products"></div>
 
 <!-- SECOND LAST: QR -->
 <section class="page qrp">
-  <div class="rang"></div>
   <h2>स्कैन करें और जुड़ें</h2>
   <p class="en">Scan &amp; Connect</p>
   <div class="qg">
@@ -110,10 +103,9 @@
 
 <!-- LAST: ADDRESS -->
 <section class="page addr">
-  <div class="band">
-    <h2>संपर्क और पता</h2>
-    <div class="en">Contact &amp; Address</div>
-  </div>
+  <div class="stars"></div>
+  <h2>संपर्क और पता</h2>
+  <div class="en">Contact &amp; Address</div>
   <div class="list">
     <div class="it"><b>WhatsApp / Call</b><div class="h">व्हाट्सएप / कॉल</div><div class="e">+91 9911503020 · +91 9066804666</div></div>
     <div class="it"><b>Email</b><div class="h">ईमेल</div><div class="e">paramparathreads.wholesale@gmail.com</div></div>
@@ -162,30 +154,30 @@ const P = [
 ["Rimjhim Cotton Silk","रिमझिम कॉटन सिल्क",820,"Cotton silk","कॉटन सिल्क","Kanjivaram border","कांजीवरम बॉर्डर","#8a2a4d"],
 ["Cotton Silk Zari","कॉटन सिल्क ज़री",820,"Cotton silk","कॉटन सिल्क","Sona-rupa leaf buttas","सोना-रूपा पत्ती बूटे","#3b2314"]
 ];
+const USE = ["Bridal trousseau, reception, sangeet, premium gifting", "Mehendi aur haldi, festival, wedding season", "Sangeet, reception, festive season, party wear", "Engagement, day wedding, sangeet, festive wear", "Shaadi, reception, engagement, festive shaam", "Day wedding, engagement, festive gifting", "Tyohaar, wedding guest wear, evening functions", "Festive wear, day functions, gifting", "Bridal, wedding, reception, engagement, premium gifting", "Daily wear, office, brunch, summer functions", "Cocktail, reception, party, premium gifting", "Office, daily elegant wear, haldi-mehendi side events", "Shaadi, reception, festive evenings", "Daily wear, office, summer festivities, casual gifting", "Office, daily wear, summer functions", "Festival, family function, wedding guest wear", "Daily wear, office, summer functions, pooja", "Office party, festive day events, corporate gifting", "Daily wear, office, pooja, chhote family functions", "Daily wear, office, summer casuals, simple gifting", "Festive daily wear, haldi-mehendi, traditional gatherings", "Shaadi, reception, engagement functions, festive gifting", "Party, reception, festive shaam", "Daily wear, office, casual functions", "Festive wear, family functions, traditional ceremonies, gifting", "Receptions, parties, evening events, gifting", "Shaadi aur bridal trousseau, karwa chauth, anniversaries", "Pooja, festivals, shaadi, traditional ceremonies", "Shaadi, reception, festive evenings", "Pooja, festive season, wedding guest wear, gifting sets", "Shaadi, reception, festive aur ceremonial wear"];
 const TOTAL = P.length;
 const pad = n => String(n).padStart(4,'0');
 
 document.getElementById('products').innerHTML = P.map((p,i)=>`
 <section class="page prod">
-  <div class="top">
-    <span class="no">डिज़ाइन #${pad(i+1)}</span>
-    <span class="idx">${String(i+1).padStart(2,'0')} / ${TOTAL}</span>
-  </div>
-  <div class="frame" style="--c:${p[7]}"><div class="lab">Saree #${pad(i+1)}</div></div>
+  <div class="stars"></div>
+  <div class="top"><span class="no">#${pad(i+1)}</span><span class="idx">${String(i+1).padStart(2,'0')} / ${TOTAL}</span></div>
+  <div class="stage"><div class="sun2"></div><div class="pic" style="--c:${p[7]}"><div class="lab">डिज़ाइन #${pad(i+1)}</div></div></div>
   <div class="names">
     <div class="hi-name">${p[1]}</div>
     <div class="en-name">${p[0]}</div>
     <div class="price">₹ ${p[2]}<small>प्रति पीस · GST अलग</small></div>
   </div>
   <div class="grid">
-    <div class="cell"><b>Fabric</b><div class="h">${p[4]}</div><div class="e">${p[3]}</div></div>
-    <div class="cell"><b>Kaam · Work</b><div class="h">${p[6]}</div><div class="e">${p[5]}</div></div>
-    <div class="cell"><b>Rate</b><div class="h">₹ ${p[2]}</div><div class="e">Per piece</div></div>
+    <div class="cell"><b>Size</b><div class="h">5.5 m x 1.2 m</div><div class="e">Standard</div></div>
+    <div class="cell"><b>Material</b><div class="h">${p[4]}</div><div class="e">${p[3]}</div></div>
+    <div class="cell"><b>Finish</b><div class="h">${p[6]}</div><div class="e">${p[5]}</div></div>
+    <div class="cell"><b>Use</b><div class="h">${USE[i]}</div></div>
   </div>
   <div class="pg"><span>PARAMPARA THREADS · परंपरा थ्रेड्स</span><span>${i+3}</span></div>
 </section>`).join('');
 
-function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#2b1d17",colorLight:"#ffffff"});}catch(e){}}
+function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#14123a",colorLight:"#ffffff"});}catch(e){}}
 qr("qWA","https://wa.me/919911503020?text=Namaste%20Parampara%20Threads");
 qr("qMail","mailto:paramparathreads.wholesale@gmail.com");
 qr("qCall","tel:+919911503020");

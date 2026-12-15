@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malaa Sarees – Wholesale Catalogue (Print)</title>
+<title>Malaa Sarees – Wholesale Catalogue Final (Print)</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -64,7 +64,7 @@
 
   /* CATALOGUE PAGE */
   .cp{padding:0}
-  .cp .hd{height:72mm;position:relative;background:var(--c) center/cover;color:#fff}
+  .cp .hd{height:72mm;position:relative;background-image:var(--img);background-size:cover;background-position:center;color:#fff}
   .cp .hd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(42,18,25,.85))}
   .cp .hd .tx{position:absolute;bottom:7mm;left:12mm;right:12mm;z-index:2}
   .cp .hd h2{font-size:30pt;font-style:italic;line-height:1}
@@ -183,7 +183,7 @@
 
 <script>
 /* ---------- QR ---------- */
-function qr(id,t){try{if(typeof QRCode==='undefined')return;new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#4A0E22",colorLight:"#ffffff"});}catch(e){}}
+function qr(id,t){new QRCode(document.getElementById(id),{text:t,width:176,height:176,colorDark:"#4A0E22",colorLight:"#ffffff"});}
 qr("qWA","https://wa.me/918320401865?text=Namaste%20Malaa%2C%20mujhe%20saree%20catalogues%20chahiye");
 qr("qCh","https://whatsapp.com/channel/0029VbDdcBQ17En3iSDyWX3f");
 qr("qIg","https://www.instagram.com/malaa.sarees/");
@@ -191,19 +191,19 @@ qr("qMap","https://maps.app.goo.gl/XEjArEu5m74o1whF6");
 
 /* ---------- CATALOGUE PAGES ---------- */
 const CATS = [
- {name:"Govinda Brasso V2", occ:"Party Wear · Shaadi · Tyohaar", fab:"Dull moss brasso", kaam:"Foil lace, siroski work", img:"govinda-brasso-v2-1.jpg", c:"#6e1a35"},
- {name:"Avishkar", occ:"Party Wear · Tyohaar", fab:"Frendy satin", kaam:"Siroski work", img:"avishkar-1.jpg", c:"#8a4b2a"},
- {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Wave print, printed border", img:"mumal-cover.jpg", c:"#2f5a6b"},
- {name:"Dhadkan", occ:"Party Wear · Tyohaar · Gifting", fab:"Georgette", kaam:"Foil print", img:"dhadkan-7.jpg", c:"#7a2b48"},
- {name:"Garba 03", occ:"Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Garba digital print, printed border", img:"garba-03-2.jpg", c:"#3d4f2a"},
- {name:"Garba 05", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Digital print", img:"garba-05-2.jpg", c:"#4b2f6b"},
- {name:"Rangnath", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Leheriya aur stripe print, lace border", img:"rangnath-cover.jpg", c:"#8c3a2e"},
- {name:"Govinda Brasso V4", occ:"Party Wear · Shaadi · Tyohaar · Gifting", fab:"Brasso", kaam:"Brasso floral jaal, lace border", img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22"}
+ {name:"Govinda Brasso V2", occ:"Party Wear · Shaadi · Tyohaar", fab:"Dull moss brasso", kaam:"Foil lace, siroski work", img:"govinda-brasso-v2-1.jpg", c:"#6e1a35", size:"5.5 m x 1.2 m", use:"Party · Shaadi · Tyohaar"},
+ {name:"Avishkar", occ:"Party Wear · Tyohaar", fab:"Frendy satin", kaam:"Siroski work", img:"avishkar-1.jpg", c:"#8a4b2a", size:"5.5 m x 1.2 m", use:"Party · Tyohaar"},
+ {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Wave print, printed border", img:"mumal-cover.jpg", c:"#2f5a6b", size:"5.5 m x 1.2 m", use:"Daily · Party · Tyohaar · Gifting"},
+ {name:"Dhadkan", occ:"Party Wear · Tyohaar · Gifting", fab:"Georgette", kaam:"Foil print", img:"dhadkan-7.jpg", c:"#7a2b48", size:"5.5 m x 1.2 m", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 03", occ:"Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Garba digital print, printed border", img:"garba-03-2.jpg", c:"#3d4f2a", size:"5.5 m x 1.2 m", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 05", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Digital print", img:"garba-05-2.jpg", c:"#4b2f6b", size:"5.5 m x 1.2 m", use:"Daily · Party · Tyohaar · Gifting"},
+ {name:"Rangnath", occ:"Daily · Party · Tyohaar · Gifting", fab:"Georgette", kaam:"Leheriya aur stripe print, lace border", img:"rangnath-cover.jpg", c:"#8c3a2e", size:"5.5 m x 1.2 m", use:"Daily · Party · Tyohaar · Gifting"},
+ {name:"Govinda Brasso V4", occ:"Party Wear · Shaadi · Tyohaar · Gifting", fab:"Brasso", kaam:"Brasso floral jaal, lace border", img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22", size:"5.5 m x 1.2 m", use:"Party · Shaadi · Tyohaar · Gifting"}
 ];
 const host = document.getElementById('catPages');
 host.innerHTML = CATS.map((c,i)=>`
 <section class="page cp">
-  <div class="hd" style="--c:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000')">
+  <div class="hd" style="background-color:${c.c};--img:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000')">
     <div class="tx">
       <p class="kick" style="color:var(--gold)">Catalogue ${String(i+1).padStart(2,'0')} · 6 Sarees</p>
       <h2>${c.name}</h2>
@@ -212,10 +212,10 @@ host.innerHTML = CATS.map((c,i)=>`
   </div>
   <div class="bd">
     <div class="meta">
-      <div><b>Kapda</b><span>${c.fab}</span></div>
-      <div><b>Kaam</b><span>${c.kaam}</span></div>
-      <div><b>Catalogue</b><span>6 sarees ka set</span></div>
-      <div><b>Rate</b><span>WhatsApp par poochiye</span></div>
+      <div><b>Size</b><span>${c.size}</span></div>
+      <div><b>Material</b><span>${c.fab}</span></div>
+      <div><b>Finish</b><span>${c.kaam}</span></div>
+      <div><b>Use</b><span>${c.use}</span></div>
     </div>
     <div class="grid6">
       ${[1,2,3,4,5,6].map(n=>`<div class="slot"><div class="ph" style="--c:${c.c}"><span>Saree ${n}</span></div><div class="cap">Saree ${n} · Photo yahan</div></div>`).join('')}

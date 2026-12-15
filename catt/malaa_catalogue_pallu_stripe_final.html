@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malaa – Pallu Stripe Catalogue (Print)</title>
+<title>Malaa – Pallu Stripe Catalogue Final (Print)</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @page{size:A4;margin:0}
@@ -21,7 +21,7 @@
   /* COVER */
   .cover{background:var(--mar);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 22mm 0 26mm}
   .cover .arch{width:120mm;height:150mm;border-radius:60mm 60mm 6mm 6mm;border:3px solid var(--gold);
-    background:url('https://malaa.in/cdn/shop/files/malaa-shop-stock-wall.jpg?width=900') center/cover;position:relative;margin-bottom:10mm}
+    background-color:#6e1a35;background-image:url('https://malaa.in/cdn/shop/files/malaa-shop-stock-wall.jpg?width=900') center/cover;position:relative;margin-bottom:10mm}
   .cover .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(74,14,34,.9))}
   .cover h1{font-size:40pt;line-height:1.05;font-style:italic;margin-top:-14mm;position:relative;z-index:2}
   .cover h1 span{color:var(--gold)}
@@ -39,7 +39,7 @@
 
   /* CATALOGUE PAGE */
   .cat{padding:0 12mm 0 18mm}
-  .angle{height:78mm;margin:0 -12mm 0 -18mm;clip-path:polygon(0 0,100% 0,100% 80%,0 100%);background:var(--c) center/cover;position:relative;color:#fff}
+  .angle{height:78mm;margin:0 -12mm 0 -18mm;clip-path:polygon(0 0,100% 0,100% 80%,0 100%);background-color:var(--c);background-image:var(--img);background-size:cover;background-position:center;position:relative;color:#fff}
   .angle::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,14,34,.85),rgba(74,14,34,.1))}
   .angle .tx{position:absolute;left:18mm;bottom:12mm;z-index:2}
   .angle .no{font-size:8pt;letter-spacing:.25em;color:var(--gold);font-weight:600}
@@ -47,6 +47,9 @@
   .angle .occ{font-size:9pt;margin-top:2mm;opacity:.95}
   .row{display:flex;justify-content:space-between;align-items:center;margin-top:6mm;font-size:9pt}
   .row .tags span{display:inline-block;border:1px solid var(--mar2);color:var(--mar2);padding:1mm 3mm;border-radius:99px;margin-right:2mm;font-size:8pt}
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:6mm;border-top:2px solid var(--gold);padding-top:4mm}
+  .specs div{font-size:9pt;color:var(--ink)}
+  .specs b{display:block;font-size:7pt;letter-spacing:.18em;color:var(--mar2);text-transform:uppercase;margin-bottom:1mm}
   .arches{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
   .ar{text-align:center}
   .ar .img{height:52mm;border:2px solid var(--gold);border-radius:30mm 30mm 3mm 3mm;background:var(--c) center/cover;position:relative}
@@ -108,20 +111,20 @@
 
 <script>
 const CATS = [
- {name:"Govinda Brasso V2", occ:"Party · Shaadi · Tyohaar", tags:["Brasso","Siroski"], img:"govinda-brasso-v2-1.jpg", c:"#6e1a35"},
- {name:"Avishkar", occ:"Party · Tyohaar", tags:["Satin","Siroski"], img:"avishkar-1.jpg", c:"#8a4b2a"},
- {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", tags:["Georgette","Wave Print"], img:"mumal-cover.jpg", c:"#2f5a6b"},
- {name:"Dhadkan", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Foil Print"], img:"dhadkan-7.jpg", c:"#7a2b48"},
- {name:"Garba 03", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Digital Print"], img:"garba-03-2.jpg", c:"#3d4f2a"},
- {name:"Garba 05", occ:"Daily · Party · Tyohaar", tags:["Digital Print"], img:"garba-05-2.jpg", c:"#4b2f6b"},
- {name:"Rangnath", occ:"Daily · Party · Gifting", tags:["Leheriya","Lace Border"], img:"rangnath-cover.jpg", c:"#8c3a2e"},
- {name:"Govinda Brasso V4", occ:"Party · Shaadi · Gifting", tags:["Brasso","Floral Jaal"], img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22"}
+ {name:"Govinda Brasso V2", occ:"Party · Shaadi · Tyohaar", tags:["Brasso","Siroski"], img:"govinda-brasso-v2-1.jpg", c:"#6e1a35", size:"5.5 m x 1.2 m", material:"Dull moss brasso", finish:"Foil lace, siroski work", use:"Party · Shaadi · Tyohaar"},
+ {name:"Avishkar", occ:"Party · Tyohaar", tags:["Satin","Siroski"], img:"avishkar-1.jpg", c:"#8a4b2a", size:"5.5 m x 1.2 m", material:"Frendy satin", finish:"Siroski work", use:"Party · Tyohaar"},
+ {name:"Mumal", occ:"Daily · Party · Tyohaar · Gifting", tags:["Georgette","Wave Print"], img:"mumal-cover.jpg", c:"#2f5a6b", size:"5.5 m x 1.2 m", material:"Georgette", finish:"Wave print, printed border", use:"Daily · Party · Tyohaar · Gifting"},
+ {name:"Dhadkan", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Foil Print"], img:"dhadkan-7.jpg", c:"#7a2b48", size:"5.5 m x 1.2 m", material:"Georgette", finish:"Foil print", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 03", occ:"Party · Tyohaar · Gifting", tags:["Georgette","Digital Print"], img:"garba-03-2.jpg", c:"#3d4f2a", size:"5.5 m x 1.2 m", material:"Georgette", finish:"Garba digital print, printed border", use:"Party · Tyohaar · Gifting"},
+ {name:"Garba 05", occ:"Daily · Party · Tyohaar", tags:["Digital Print"], img:"garba-05-2.jpg", c:"#4b2f6b", size:"5.5 m x 1.2 m", material:"Georgette", finish:"Digital print", use:"Daily · Party · Tyohaar"},
+ {name:"Rangnath", occ:"Daily · Party · Gifting", tags:["Leheriya","Lace Border"], img:"rangnath-cover.jpg", c:"#8c3a2e", size:"5.5 m x 1.2 m", material:"Georgette", finish:"Leheriya aur stripe print, lace border", use:"Daily · Party · Gifting"},
+ {name:"Govinda Brasso V4", occ:"Party · Shaadi · Gifting", tags:["Brasso","Floral Jaal"], img:"govinda-brasso-v4-d1.jpg", c:"#4A0E22", size:"5.5 m x 1.2 m", material:"Brasso", finish:"Brasso floral jaal, lace border", use:"Party · Shaadi · Gifting"}
 ];
 document.getElementById('pages').innerHTML = CATS.map((c,i)=>`
 <section class="page cat-page">
   <div class="stripes"></div>
   <div class="cat">
-    <div class="angle" style="--c:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000')">
+    <div class="angle" style="--c:${c.c};--img:url('https://malaa.in/cdn/shop/files/${c.img}?width=1000')">
       <div class="tx">
         <div class="no">CATALOGUE ${String(i+1).padStart(2,'0')} · 6 SAREES</div>
         <h2>${c.name}</h2>
@@ -131,6 +134,12 @@ document.getElementById('pages').innerHTML = CATS.map((c,i)=>`
     <div class="row">
       <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>
       <div>Rate: WhatsApp par</div>
+    </div>
+    <div class="specs">
+      <div><b>Size</b>${c.size}</div>
+      <div><b>Material</b>${c.material}</div>
+      <div><b>Finish</b>${c.finish}</div>
+      <div><b>Use</b>${c.use}</div>
     </div>
     <div class="arches">
       ${[1,2,3,4,5,6].map(n=>`<div class="ar"><div class="img" style="--c:${c.c}"><span>Saree ${n}</span></div><small>Saree ${n} · photo yahan</small></div>`).join('')}

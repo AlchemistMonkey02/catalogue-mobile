@@ -249,12 +249,12 @@ export default function App() {
 
     const timer = setTimeout(() => {
       setMinSplashDone(true);
-    }, 2200);
+    }, 1800);
 
     const safetyTimer = setTimeout(() => {
       setWebLoaded(true);
       setMinSplashDone(true);
-    }, 10000);
+    }, 12000);
 
     return () => {
       clearTimeout(timer);
@@ -491,6 +491,10 @@ export default function App() {
               if (!isAllowedOrigin(event.nativeEvent?.url)) return;
               try {
                 const msg = JSON.parse(event.nativeEvent.data || "{}");
+                if (msg.type === "APP_READY") {
+                  setWebLoaded(true);
+                  return;
+                }
                 if (msg.type === "DOWNLOAD_FILE" && msg.dataUrl) {
                   await processBase64Download(msg);
                 } else if (msg.type === "DOWNLOAD_CHUNK_START" && msg.transferId) {
@@ -550,13 +554,18 @@ export default function App() {
                 await processUrlDownload({ url: downloadUrl });
               }
             }}
-            renderLoading={() => (
-              <View style={styles.loadingOverlay}>
-                <ActivityIndicator size="large" color="#1e3a2f" />
-              </View>
-            )}
+            renderLoading={() =>
+              showSplash ? null : (
+                <View style={styles.loadingOverlay}>
+                  <ActivityIndicator size="large" color="#1e3a2f" />
+                </View>
+              )
+            }
             onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
-            onLoadEnd={() => setWebLoaded(true)}
+            onLoadEnd={() => {
+              // Fallback only if the web page doesn't post APP_READY within 1.2s after HTML load
+              setTimeout(() => setWebLoaded(true), 1200);
+            }}
             onError={() => {
               setLoadError(true);
               setWebLoaded(true);

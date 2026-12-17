@@ -119,6 +119,24 @@ function resolveMimeType(filename, explicitMime) {
 
 const DOWNLOAD_INTERCEPT_JS = `
 (function() {
+  if (!window.__rnReadyWatcher) {
+    window.__rnReadyWatcher = true;
+    var readyTicks = 0;
+    var readyTimer = setInterval(function() {
+      readyTicks++;
+      try {
+        var root = document.getElementById('root');
+        var hasContent = root && root.childElementCount > 0 && (root.innerText || '').trim().length > 10;
+        var hasAppScreen = !!document.querySelector('form input, .main-content, .login-container, .auth-card');
+        if ((hasContent && hasAppScreen) || readyTicks > 120) {
+          clearInterval(readyTimer);
+          if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+            window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'APP_READY' }));
+          }
+        }
+      } catch (_) {}
+    }, 150);
+  }
   if (window.__rnDownloadHooked) return;
   window.__rnDownloadHooked = true;
 
@@ -249,12 +267,12 @@ export default function App() {
 
     const timer = setTimeout(() => {
       setMinSplashDone(true);
-    }, 2200);
+    }, 1800);
 
     const safetyTimer = setTimeout(() => {
       setWebLoaded(true);
       setMinSplashDone(true);
-    }, 10000);
+    }, 20000);
 
     return () => {
       clearTimeout(timer);
@@ -445,7 +463,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={showSplash ? "dark" : "dark"} />
+      <StatusBar style={showSplash ? "light" : "dark"} translucent backgroundColor="transparent" />
       <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
         {loadError ? (
           <View style={styles.errorContainer}>
@@ -465,6 +483,7 @@ export default function App() {
             </TouchableOpacity>
           </View>
         ) : (
+          <View style={{ flex: 1, opacity: showSplash ? 0 : 1 }}>
           <WebView
             ref={webViewRef}
             source={{ uri: PORTAL_URL }}
@@ -491,6 +510,10 @@ export default function App() {
               if (!isAllowedOrigin(event.nativeEvent?.url)) return;
               try {
                 const msg = JSON.parse(event.nativeEvent.data || "{}");
+                if (msg.type === "APP_READY") {
+                  setWebLoaded(true);
+                  return;
+                }
                 if (msg.type === "DOWNLOAD_FILE" && msg.dataUrl) {
                   await processBase64Download(msg);
                 } else if (msg.type === "DOWNLOAD_CHUNK_START" && msg.transferId) {
@@ -550,13 +573,17 @@ export default function App() {
                 await processUrlDownload({ url: downloadUrl });
               }
             }}
-            renderLoading={() => (
-              <View style={styles.loadingOverlay}>
-                <ActivityIndicator size="large" color="#1e3a2f" />
-              </View>
-            )}
+            renderLoading={() =>
+              showSplash ? null : (
+                <View style={styles.loadingOverlay}>
+                  <ActivityIndicator size="large" color="#1e3a2f" />
+                </View>
+              )
+            }
             onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
-            onLoadEnd={() => setWebLoaded(true)}
+            onLoadEnd={() => {
+              // Wait for injected DOM-ready watcher / React APP_READY postMessage before hiding splash
+            }}
             onError={() => {
               setLoadError(true);
               setWebLoaded(true);
@@ -567,6 +594,7 @@ export default function App() {
               }
             }}
           />
+          </View>
         )}
 
         {/* Active Download Progress Banner */}

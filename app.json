@@ -14,7 +14,7 @@
           "backgroundColor": "#f4faf5"
         }
       ],
-      "expo-sharing",
+      "expo-sharing",  
       [
         "expo-build-properties",
         {

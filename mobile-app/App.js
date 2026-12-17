@@ -119,6 +119,24 @@ function resolveMimeType(filename, explicitMime) {
 
 const DOWNLOAD_INTERCEPT_JS = `
 (function() {
+  if (!window.__rnReadyWatcher) {
+    window.__rnReadyWatcher = true;
+    var readyTicks = 0;
+    var readyTimer = setInterval(function() {
+      readyTicks++;
+      try {
+        var root = document.getElementById('root');
+        var hasContent = root && root.childElementCount > 0 && (root.innerText || '').trim().length > 10;
+        var hasAppScreen = !!document.querySelector('form input, .main-content, .login-container, .auth-card');
+        if ((hasContent && hasAppScreen) || readyTicks > 120) {
+          clearInterval(readyTimer);
+          if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+            window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'APP_READY' }));
+          }
+        }
+      } catch (_) {}
+    }, 150);
+  }
   if (window.__rnDownloadHooked) return;
   window.__rnDownloadHooked = true;
 
@@ -254,7 +272,7 @@ export default function App() {
     const safetyTimer = setTimeout(() => {
       setWebLoaded(true);
       setMinSplashDone(true);
-    }, 12000);
+    }, 20000);
 
     return () => {
       clearTimeout(timer);
@@ -564,8 +582,7 @@ export default function App() {
             }
             onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
             onLoadEnd={() => {
-              // Fallback only if the web page doesn't post APP_READY within 1.2s after HTML load
-              setTimeout(() => setWebLoaded(true), 1200);
+              // Wait for injected DOM-ready watcher / React APP_READY postMessage before hiding splash
             }}
             onError={() => {
               setLoadError(true);

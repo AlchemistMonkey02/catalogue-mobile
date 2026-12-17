@@ -7,7 +7,9 @@ export default function AnimatedSplash({ opacity }) {
   const logoOpacity = useRef(new Animated.Value(0)).current;
   const textTranslate = useRef(new Animated.Value(14)).current;
   const textOpacity = useRef(new Animated.Value(0)).current;
-  const barProgress = useRef(new Animated.Value(0)).current;
+  const dot1 = useRef(new Animated.Value(0)).current;
+  const dot2 = useRef(new Animated.Value(0)).current;
+  const dot3 = useRef(new Animated.Value(0)).current;
   const pulseAnim = useRef(new Animated.Value(0.6)).current;
 
   useEffect(() => {
@@ -40,21 +42,31 @@ export default function AnimatedSplash({ opacity }) {
       }),
     ]).start();
 
-    const barLoop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(barProgress, {
-          toValue: 1,
-          duration: 1400,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }),
-        Animated.timing(barProgress, {
-          toValue: 0,
-          duration: 0,
-          useNativeDriver: true,
-        }),
-      ])
-    );
+    const makeBounce = (val, delay) =>
+      Animated.loop(
+        Animated.sequence([
+          Animated.delay(delay),
+          Animated.timing(val, {
+            toValue: 1,
+            duration: 280,
+            easing: Easing.out(Easing.quad),
+            useNativeDriver: true,
+          }),
+          Animated.timing(val, {
+            toValue: 0,
+            duration: 280,
+            easing: Easing.in(Easing.quad),
+            useNativeDriver: true,
+          }),
+          Animated.delay(360 - delay),
+        ])
+      );
+
+    const dotLoops = [
+      makeBounce(dot1, 0),
+      makeBounce(dot2, 140),
+      makeBounce(dot3, 280),
+    ];
 
     const pulseLoop = Animated.loop(
       Animated.sequence([
@@ -73,18 +85,34 @@ export default function AnimatedSplash({ opacity }) {
       ])
     );
 
-    barLoop.start();
+    dotLoops.forEach((l) => l.start());
     pulseLoop.start();
 
     return () => {
-      barLoop.stop();
+      dotLoops.forEach((l) => l.stop());
       pulseLoop.stop();
     };
-  }, [barProgress, logoOpacity, logoScale, pulseAnim, textOpacity, textTranslate]);
+  }, [dot1, dot2, dot3, logoOpacity, logoScale, pulseAnim, textOpacity, textTranslate]);
 
-  const barTranslateX = barProgress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [-110, 190],
+  const dotStyle = (val) => ({
+    transform: [
+      {
+        translateY: val.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0, -10],
+        }),
+      },
+      {
+        scale: val.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0.9, 1.2],
+        }),
+      },
+    ],
+    opacity: val.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0.45, 1],
+    }),
   });
 
   return (
@@ -130,15 +158,12 @@ export default function AnimatedSplash({ opacity }) {
         </Animated.View>
       </View>
 
-      {/* Bottom Loading Bar */}
+      {/* Bottom Bouncing Dots Loader */}
       <View style={styles.footer}>
-        <View style={styles.progressTrack}>
-          <Animated.View
-            style={[
-              styles.progressRunner,
-              { transform: [{ translateX: barTranslateX }] },
-            ]}
-          />
+        <View style={styles.dotsRow}>
+          <Animated.View style={[styles.dot, dotStyle(dot1)]} />
+          <Animated.View style={[styles.dot, dotStyle(dot2)]} />
+          <Animated.View style={[styles.dot, dotStyle(dot3)]} />
         </View>
         <Animated.Text style={[styles.loadingText, { opacity: pulseAnim }]}>
           Loading your studio...
@@ -241,18 +266,18 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
   },
-  progressTrack: {
-    width: 180,
-    height: 4,
-    borderRadius: 999,
-    backgroundColor: "rgba(255, 255, 255, 0.14)",
-    overflow: "hidden",
-    marginBottom: 12,
+  dotsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    height: 24,
+    marginBottom: 10,
   },
-  progressRunner: {
-    width: 90,
-    height: "100%",
-    borderRadius: 999,
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
     backgroundColor: "#d4af37",
   },
   loadingText: {

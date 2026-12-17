@@ -445,7 +445,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={showSplash ? "dark" : "dark"} />
+      <StatusBar style={showSplash ? "light" : "dark"} translucent backgroundColor="transparent" />
       <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
         {loadError ? (
           <View style={styles.errorContainer}>
@@ -465,6 +465,7 @@ export default function App() {
             </TouchableOpacity>
           </View>
         ) : (
+          <View style={{ flex: 1, opacity: showSplash ? 0 : 1 }}>
           <WebView
             ref={webViewRef}
             source={{ uri: PORTAL_URL }}
@@ -576,6 +577,7 @@ export default function App() {
               }
             }}
           />
+          </View>
         )}
 
         {/* Active Download Progress Banner */}
